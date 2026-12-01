@@ -63,7 +63,9 @@ public final class Surface {
         _skipFree = false
     }
     
-    public init(ptr: UnsafeMutablePointer<SDL_Surface>, skipFree:Bool = false) {
+    /// Takes ownership of a surface SDL created, unless `skipFree`. Package-only: callers outside
+    /// the wrapper never hold SDL pointers.
+    package init(ptr: UnsafeMutablePointer<SDL_Surface>, skipFree:Bool = false) {
         self.internalPointer = ptr
         _skipFree = skipFree
     }

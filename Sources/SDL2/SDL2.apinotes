@@ -8,29 +8,49 @@
 #                 values the headers don't name, and a switch needs `@unknown default`.
 # Values SDL sends at runtime (events, keycodes) use NSEnum: the SDL library loaded at runtime
 # can be newer than these headers, and a closed enum holding an unlisted value is undefined.
-# SwiftName gives each case a Swift name; it is also the name the wrapper exposes.
+# SwiftName gives each type and case a Swift name: SDL's name without the SDL_ prefix. The
+# wrapper re-exports each type under the same name (typealias X = SDL2.X), so callers that
+# import only SDL2Swift can name it.
 Name: SDL2
 Tags:
 - Name: SDL_BlendMode
   EnumKind: NSClosedEnum
+  SwiftName: BlendMode
 - Name: SDL_GameControllerAxis
   EnumKind: NSEnum
+  SwiftName: GameControllerAxis
 - Name: SDL_GameControllerButton
   EnumKind: NSEnum
+  SwiftName: GameControllerButton
 - Name: SDL_HintPriority
   EnumKind: NSClosedEnum
+  SwiftName: HintPriority
 - Name: SDL_KeyCode
   EnumKind: NSEnum
+  SwiftName: Keycode
 - Name: SDL_WindowEventID
   EnumKind: NSEnum
+  SwiftName: WindowEventID
 - Name: SDL_RendererFlags
   EnumKind: NSOptions
+  SwiftName: RendererFlags
 - Name: SDL_RendererFlip
   EnumKind: NSOptions
+  SwiftName: RendererFlip
 - Name: SDL_TextureAccess
   EnumKind: NSClosedEnum
+  SwiftName: TextureAccess
 - Name: SDL_WindowFlags
   EnumKind: NSOptions
+  SwiftName: WindowFlags
+# Log categories and priorities. Open: apps define categories from SDL_LOG_CATEGORY_CUSTOM up,
+# and a newer SDL may add priorities.
+- Name: SDL_LogCategory
+  EnumKind: NSEnum
+  SwiftName: LogCategory
+- Name: SDL_LogPriority
+  EnumKind: NSEnum
+  SwiftName: LogPriority
 # SDL's plain value structs, under Swift names. They hold no pointers or resources, so the
 # wrapper uses them directly. Qualify them as SDL2.Color etc. where another module's type
 # has the same name.
@@ -45,6 +65,62 @@ Tags:
 - Name: SDL_FPoint
   SwiftName: FPoint
 Enumerators:
+# SDL_LogCategory
+- Name: SDL_LOG_CATEGORY_APPLICATION
+  SwiftName: application
+- Name: SDL_LOG_CATEGORY_ERROR
+  SwiftName: error
+- Name: SDL_LOG_CATEGORY_ASSERT
+  SwiftName: assert
+- Name: SDL_LOG_CATEGORY_SYSTEM
+  SwiftName: system
+- Name: SDL_LOG_CATEGORY_AUDIO
+  SwiftName: audio
+- Name: SDL_LOG_CATEGORY_VIDEO
+  SwiftName: video
+- Name: SDL_LOG_CATEGORY_RENDER
+  SwiftName: render
+- Name: SDL_LOG_CATEGORY_INPUT
+  SwiftName: input
+- Name: SDL_LOG_CATEGORY_TEST
+  SwiftName: test
+- Name: SDL_LOG_CATEGORY_RESERVED1
+  SwiftName: reserved1
+- Name: SDL_LOG_CATEGORY_RESERVED2
+  SwiftName: reserved2
+- Name: SDL_LOG_CATEGORY_RESERVED3
+  SwiftName: reserved3
+- Name: SDL_LOG_CATEGORY_RESERVED4
+  SwiftName: reserved4
+- Name: SDL_LOG_CATEGORY_RESERVED5
+  SwiftName: reserved5
+- Name: SDL_LOG_CATEGORY_RESERVED6
+  SwiftName: reserved6
+- Name: SDL_LOG_CATEGORY_RESERVED7
+  SwiftName: reserved7
+- Name: SDL_LOG_CATEGORY_RESERVED8
+  SwiftName: reserved8
+- Name: SDL_LOG_CATEGORY_RESERVED9
+  SwiftName: reserved9
+- Name: SDL_LOG_CATEGORY_RESERVED10
+  SwiftName: reserved10
+- Name: SDL_LOG_CATEGORY_CUSTOM
+  SwiftName: custom
+# SDL_LogPriority. SDL_NUM_LOG_PRIORITIES is a count, not a priority.
+- Name: SDL_LOG_PRIORITY_VERBOSE
+  SwiftName: verbose
+- Name: SDL_LOG_PRIORITY_DEBUG
+  SwiftName: debug
+- Name: SDL_LOG_PRIORITY_INFO
+  SwiftName: info
+- Name: SDL_LOG_PRIORITY_WARN
+  SwiftName: warn
+- Name: SDL_LOG_PRIORITY_ERROR
+  SwiftName: error
+- Name: SDL_LOG_PRIORITY_CRITICAL
+  SwiftName: critical
+- Name: SDL_NUM_LOG_PRIORITIES
+  SwiftName: count
 # SDL_BlendMode. Custom modes from SDL_ComposeCustomBlendMode are not cases of this enum.
 - Name: SDL_BLENDMODE_NONE
   SwiftName: none

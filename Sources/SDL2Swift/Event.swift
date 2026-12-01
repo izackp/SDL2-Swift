@@ -7,18 +7,18 @@
 
 import SDL2
 
-/// A key's virtual keycode (SDL_KeyCode). Open: values SDL adds later are kept, and a printable
+/// A key's virtual keycode (Keycode). Open: values SDL adds later are kept, and a printable
 /// key's value is its character (`a` is 97).
-public typealias Keycode = SDL_KeyCode
+public typealias Keycode = SDL2.Keycode
 
-/// Which window event happened (SDL_WindowEventID). Open, like every value SDL sends at runtime.
-public typealias WindowEventID = SDL_WindowEventID
+/// Which window event happened (WindowEventID). Open, like every value SDL sends at runtime.
+public typealias WindowEventID = SDL2.WindowEventID
 
-/// A game controller button (SDL_GameControllerButton).
-public typealias GameControllerButton = SDL_GameControllerButton
+/// A game controller button (GameControllerButton).
+public typealias GameControllerButton = SDL2.GameControllerButton
 
-/// A game controller axis (SDL_GameControllerAxis).
-public typealias GameControllerAxis = SDL_GameControllerAxis
+/// A game controller axis (GameControllerAxis).
+public typealias GameControllerAxis = SDL2.GameControllerAxis
 
 /// An SDL event. The wrapper reads SDL's C union once here, so each case carries only the
 /// fields that belong to it. Event kinds the wrapper does not model arrive as `.other`.

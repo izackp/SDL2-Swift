@@ -5,9 +5,9 @@
 
 import SDL2
 
-/// How strongly a hint is set (SDL_HintPriority). A hint set at a higher priority cannot be
+/// How strongly a hint is set (HintPriority). A hint set at a higher priority cannot be
 /// replaced by one at a lower priority.
-public typealias HintPriority = SDL_HintPriority
+public typealias HintPriority = SDL2.HintPriority
 
 /// An SDL hint name. Open: SDL has hundreds of hints and adds more, so any name works
 /// through `init(rawValue:)`.

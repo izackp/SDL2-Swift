@@ -11,8 +11,8 @@ import SDL2
 public final class Texture {
     
     /// How a texture may be used: `static` (changes rarely, not lockable), `streaming`
-    /// (changes often, lockable) or `target` (a render target). SDL_TextureAccess.
-    public typealias Access = SDL_TextureAccess
+    /// (changes often, lockable) or `target` (a render target). TextureAccess.
+    public typealias Access = TextureAccess
     
     /// SDL Texture Attributes
     public struct Attributes {

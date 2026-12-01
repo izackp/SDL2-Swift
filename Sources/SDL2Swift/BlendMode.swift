@@ -11,4 +11,4 @@ import SDL2
 ///
 /// One mode at a time, not a bit set: `none`, `alpha`, `additive`, `modulate`, `multiply`.
 /// SDL's enum, imported as a closed Swift enum through `SDL2.apinotes`.
-public typealias BlendMode = SDL_BlendMode
+public typealias BlendMode = SDL2.BlendMode

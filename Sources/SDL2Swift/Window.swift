@@ -113,16 +113,14 @@ public final class Window {
         try SDL_UpdateWindowSurface(internalPointer).sdlThrow(type: type(of: self))
     }
     
-    /// Set the display mode to use when a window is visible at fullscreen.
-    public func setDisplayMode(_ newValue: SDL_DisplayMode?) -> Bool {
-        
-        if var newValue = newValue {
-            
-            return SDL_SetWindowDisplayMode(internalPointer, &newValue) >= 0
-            
+    /// Set the display mode to use when a window is visible at fullscreen
+    /// (SDL_SetWindowDisplayMode). nil uses the window's size and the desktop's format and
+    /// refresh rate.
+    public func setDisplayMode(_ mode: DisplayMode?) throws {
+        if var internalValue = mode?.internalValue {
+            try SDL_SetWindowDisplayMode(internalPointer, &internalValue).sdlThrow(type: type(of: self))
         } else {
-            
-            return SDL_SetWindowDisplayMode(internalPointer, nil) >= 0
+            try SDL_SetWindowDisplayMode(internalPointer, nil).sdlThrow(type: type(of: self))
         }
     }
     
@@ -209,6 +207,6 @@ public extension Window {
 
 public extension Window {
     
-    /// Window state and creation flags (SDL_WindowFlags), as an OptionSet.
-    typealias Option = SDL_WindowFlags
+    /// Window state and creation flags (WindowFlags), as an OptionSet.
+    typealias Option = WindowFlags
 }

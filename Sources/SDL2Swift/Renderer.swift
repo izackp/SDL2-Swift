@@ -248,11 +248,11 @@ public final class Renderer {
 
 public extension Renderer {
     
-    /// Renderer capabilities, used both to request a renderer and to report one (SDL_RendererFlags).
-    typealias Option = SDL_RendererFlags
+    /// Renderer capabilities, used both to request a renderer and to report one (RendererFlags).
+    typealias Option = RendererFlags
 
     /// Mirroring applied by `copyEx`. `[]` draws unflipped.
-    typealias Flip = SDL_RendererFlip
+    typealias Flip = RendererFlip
 }
 
 public extension Renderer {
