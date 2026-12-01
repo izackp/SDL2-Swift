@@ -31,6 +31,19 @@ Tags:
   EnumKind: NSClosedEnum
 - Name: SDL_WindowFlags
   EnumKind: NSOptions
+# SDL's plain value structs, under Swift names. They hold no pointers or resources, so the
+# wrapper uses them directly. Qualify them as SDL2.Color etc. where another module's type
+# has the same name.
+- Name: SDL_Color
+  SwiftName: Color
+- Name: SDL_Rect
+  SwiftName: Rect
+- Name: SDL_FRect
+  SwiftName: FRect
+- Name: SDL_Point
+  SwiftName: Point
+- Name: SDL_FPoint
+  SwiftName: FPoint
 Enumerators:
 # SDL_BlendMode. Custom modes from SDL_ComposeCustomBlendMode are not cases of this enum.
 - Name: SDL_BLENDMODE_NONE

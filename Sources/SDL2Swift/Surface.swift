@@ -7,9 +7,9 @@
 
 import SDL2
 
-extension SDL_Rect {
-    func allocMutablePointer() -> UnsafeMutablePointer<SDL_Rect> {
-        let result = UnsafeMutablePointer<SDL_Rect>.allocate(capacity: 1)
+extension Rect {
+    func allocMutablePointer() -> UnsafeMutablePointer<Rect> {
+        let result = UnsafeMutablePointer<Rect>.allocate(capacity: 1)
         result.pointee = self
         return result
     }
@@ -157,7 +157,7 @@ public final class Surface {
         SDL_UnlockSurface(internalPointer)
     }
     
-    public func upperBlit(to surface: Surface, source: SDL_Rect? = nil, destination: SDL_Rect? = nil) throws {
+    public func upperBlit(to surface: Surface, source: Rect? = nil, destination: Rect? = nil) throws {
         let dest = destination?.allocMutablePointer()
         defer {
             dest?.deallocate()
@@ -165,7 +165,7 @@ public final class Surface {
         
         
         if let source = source {
-            try withUnsafePointer(to: source) { (idk:UnsafePointer<SDL_Rect>) in
+            try withUnsafePointer(to: source) { (idk:UnsafePointer<Rect>) in
                 let result = SDL_UpperBlit(internalPointer, idk, surface.internalPointer, dest)
                 try result.sdlThrow(type: type(of: self))
             }
@@ -178,10 +178,10 @@ public final class Surface {
     
     /// Fills `rect`, or the whole surface, with `color` (SDL_FillRect). The color is mapped
     /// to a pixel value in this surface's own format (SDL_MapRGBA).
-    public func fill(rect: SDL_Rect? = nil, color: SDL_Color) throws {
+    public func fill(rect: Rect? = nil, color: Color) throws {
         let pixel = SDL_MapRGBA(internalPointer.pointee.format, color.r, color.g, color.b, color.a)
         if let rect = rect {
-            try withUnsafePointer(to: rect) { (idk:UnsafePointer<SDL_Rect>) in
+            try withUnsafePointer(to: rect) { (idk:UnsafePointer<Rect>) in
                 try SDL_FillRect(internalPointer, idk, pixel).sdlThrow(type: type(of: self))
             }
         } else {
@@ -204,25 +204,25 @@ public final class Surface {
         return Surface(ptr: newPtr)
     }
     /*
-    public func blitChecked(_ src:Surface, _ srcRect:SDL_Rect? = nil, _ dstRect:SDL_Rect? = nil) throws {
+    public func blitChecked(_ src:Surface, _ srcRect:Rect? = nil, _ dstRect:Rect? = nil) throws {
         //TODO: Kinda ugly
         let result:Int32
         if let srcRect = srcRect, let dstRect = dstRect {
             var mutCopy = dstRect
-            result = withUnsafePointer(to: srcRect) { (srcRectPtr:UnsafePointer<SDL_Rect>) in
-                return withUnsafeMutablePointer(to: &mutCopy) { (dstRectPtr:UnsafeMutablePointer<SDL_Rect>) in
+            result = withUnsafePointer(to: srcRect) { (srcRectPtr:UnsafePointer<Rect>) in
+                return withUnsafeMutablePointer(to: &mutCopy) { (dstRectPtr:UnsafeMutablePointer<Rect>) in
                     return SDL_UpperBlit(src.internalPointer, srcRectPtr, internalPointer, dstRectPtr)
                 }
             }
         }
         else if let srcRect = srcRect {
-            result = withUnsafePointer(to: srcRect) { (srcRectPtr:UnsafePointer<SDL_Rect>) in
+            result = withUnsafePointer(to: srcRect) { (srcRectPtr:UnsafePointer<Rect>) in
                 return SDL_UpperBlit(src.internalPointer, srcRectPtr, internalPointer, nil)
             }
         }
         else if let dstRect = dstRect {
             var mutCopy = dstRect
-            result = withUnsafeMutablePointer(to: &mutCopy) { (dstRectPtr:UnsafeMutablePointer<SDL_Rect>) in
+            result = withUnsafeMutablePointer(to: &mutCopy) { (dstRectPtr:UnsafeMutablePointer<Rect>) in
                 return SDL_UpperBlit(src.internalPointer, nil, internalPointer, dstRectPtr)
             }
         } else {

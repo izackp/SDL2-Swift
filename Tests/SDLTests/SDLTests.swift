@@ -10,26 +10,26 @@ class SDLTests: XCTestCase {
     }
 
     func testPerformanceCounterMeasuresElapsedTime() {
-        let frequency = SDL.PerformanceCounter.ticksPerSecond
+        let frequency = PerformanceCounter.ticksPerSecond
         XCTAssertGreaterThan(frequency, 0)
-        let start = SDL.PerformanceCounter.now()
+        let start = PerformanceCounter.now()
         SDL.delay(milliseconds: 10)
-        let end = SDL.PerformanceCounter.now()
+        let end = PerformanceCounter.now()
         XCTAssertGreaterThanOrEqual(end.seconds(since: start), 0.009)
         XCTAssertEqual(start.nanoseconds(since: end), -end.nanoseconds(since: start))
         // One second of ticks is exactly one second, at any frequency.
-        let later = SDL.PerformanceCounter(ticks: start.ticks + frequency)
+        let later = PerformanceCounter(ticks: start.ticks + frequency)
         XCTAssertEqual(later.nanoseconds(since: start), 1_000_000_000)
     }
 
 
     func testHintPriorityBlocksLowerPriority() {
-        let hint = SDL.Hint(rawValue: "SDL2SWIFT_TEST_HINT")
+        let hint = Hint(rawValue: "SDL2SWIFT_TEST_HINT")
         XCTAssertNil(SDL.hint(hint))
         XCTAssertTrue(SDL.setHint(hint, "a", priority: .override))
         XCTAssertFalse(SDL.setHint(hint, "b"))
         XCTAssertEqual(SDL.hint(hint), "a")
-        XCTAssertEqual(SDL.Hint.videoDriver.rawValue, "SDL_VIDEODRIVER")
+        XCTAssertEqual(Hint.videoDriver.rawValue, "SDL_VIDEODRIVER")
     }
 
     func testPlatformInfo() throws {
@@ -61,7 +61,7 @@ class SDLTests: XCTestCase {
     func testFillMapsColorThroughSurfaceFormat() throws {
         for format in [PixelFormat.Format.rgba32, .argb32] {
             let surface = try Surface(width: 1, height: 1, format: try PixelFormat(format: format))
-            try surface.fill(color: SDL_Color(r: 1, g: 2, b: 3, a: 4))
+            try surface.fill(color: Color(r: 1, g: 2, b: 3, a: 4))
             let bytes = try surface.withUnsafeMutableBytes { Array(UnsafeRawBufferPointer(start: $0, count: 4)) }
             XCTAssertEqual(bytes, format == .rgba32 ? [1, 2, 3, 4] : [4, 1, 2, 3])
         }

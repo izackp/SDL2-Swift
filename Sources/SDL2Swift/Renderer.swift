@@ -88,17 +88,17 @@ public final class Renderer {
         try SDL_RenderSetLogicalSize(internalPointer, width, height).sdlThrow(type: type(of: self))
     }
     
-    public func setClipRect(_ rect:SDL_Rect?) throws {
+    public func setClipRect(_ rect:Rect?) throws {
         guard var copy = rect else {
-            let ptr:UnsafePointer<SDL_Rect>? = nil
+            let ptr:UnsafePointer<Rect>? = nil
             try SDL_RenderSetClipRect(internalPointer, ptr).sdlThrow(type: type(of: self))
             return
         }
         try SDL_RenderSetClipRect(internalPointer, &copy).sdlThrow(type: type(of: self))
     }
     
-    public func getClipRect() -> SDL_Rect {
-        var rect = SDL_Rect()
+    public func getClipRect() -> Rect {
+        var rect = Rect()
         SDL_RenderGetClipRect(internalPointer, &rect)
         return rect
     }
@@ -123,48 +123,48 @@ public final class Renderer {
     }
     
     /// Copy a portion of the texture to the current rendering target.
-    public func copy(_ texture: Texture, source: SDL_Rect, destination: SDL_Rect) throws {
+    public func copy(_ texture: Texture, source: Rect, destination: Rect) throws {
         var s = source
         var d = destination
         try SDL_RenderCopy(internalPointer, texture.internalPointer, &s, &d).sdlThrow(type: type(of: self))
     }
     
     /// Copy a portion of the texture to the current rendering target.
-    public func copy(_ texture: Texture, source s: inout SDL_Rect, destination d: inout SDL_Rect) throws {
+    public func copy(_ texture: Texture, source s: inout Rect, destination d: inout Rect) throws {
         try SDL_RenderCopy(internalPointer, texture.internalPointer, &s, &d).sdlThrow(type: type(of: self))
     }
     
     /// Copy a portion of the texture to the current rendering target.
-    public func copy(_ texture: Texture, source: SDL_Rect) throws {
+    public func copy(_ texture: Texture, source: Rect) throws {
         var s = source
         try SDL_RenderCopy(internalPointer, texture.internalPointer, &s, nil).sdlThrow(type: type(of: self))
     }
     
     /// Copy a portion of the texture to the current rendering target.
-    public func copy(_ texture: Texture, source s: inout SDL_Rect) throws {
+    public func copy(_ texture: Texture, source s: inout Rect) throws {
         try SDL_RenderCopy(internalPointer, texture.internalPointer, &s, nil).sdlThrow(type: type(of: self))
     }
     
     /// Copy a portion of the texture to the current rendering target.
-    public func copy(_ texture: Texture, destination: SDL_Rect) throws {
+    public func copy(_ texture: Texture, destination: Rect) throws {
         var d = destination
         try SDL_RenderCopy(internalPointer, texture.internalPointer, nil, &d).sdlThrow(type: type(of: self))
     }
     
     /// Copy a portion of the texture to the current rendering target.
-    public func copy(_ texture: Texture, destination d: inout SDL_Rect) throws {
+    public func copy(_ texture: Texture, destination d: inout Rect) throws {
         try SDL_RenderCopy(internalPointer, texture.internalPointer, nil, &d).sdlThrow(type: type(of: self))
     }
     
     /// Copy a portion of the texture to the current rendering target.
-    public func copyF(_ texture: Texture, _ source: SDL_Rect, _ destination: SDL_FRect) throws {
+    public func copyF(_ texture: Texture, _ source: Rect, _ destination: FRect) throws {
         var s = source
         var d = destination
         try SDL_RenderCopyF(internalPointer, texture.internalPointer, &s, &d).sdlThrow(type: type(of: self))
     }
     
     /// Copy a portion of the texture to the current rendering target.
-    public func copyEx(_ texture: Texture, _ source: SDL_Rect, _ destination: SDL_Rect, _ angle:Double = 0, _ center:SDL_Point = SDL_Point(x: 0, y: 0), _ flip:Flip = []) throws {
+    public func copyEx(_ texture: Texture, _ source: Rect, _ destination: Rect, _ angle:Double = 0, _ center:Point = Point(x: 0, y: 0), _ flip:Flip = []) throws {
         var s = source
         var d = destination
         var c = center
@@ -172,9 +172,9 @@ public final class Renderer {
     }
     
     /// Fill a rectangle on the current rendering target with the drawing color.
-    public func fill(rect: SDL_Rect? = nil) throws {
+    public func fill(rect: Rect? = nil) throws {
         
-        let rectPointer: UnsafePointer<SDL_Rect>?
+        let rectPointer: UnsafePointer<Rect>?
         if let rect = rect {
             rectPointer = withUnsafePointer(to: rect) { $0 }
         } else {
@@ -209,16 +209,16 @@ public final class Renderer {
             try SDL_RenderReadPixels(internalPointer, nil, Uint32(format.format.rawValue), ptr, Int32(pitch)) .sdlThrow(type: type(of: self))
         }
         let surface = try Surface(buffer, format.internalPointer.pointee, outputW, outputH)*/
-        return try readPixels(rect: SDL_Rect(x: 0, y: 0, w: Int32(outputW), h: Int32(outputH)), format: format)
+        return try readPixels(rect: Rect(x: 0, y: 0, w: Int32(outputW), h: Int32(outputH)), format: format)
     }
     
     ///Read pixels from the current rendering target to an array of pixels.
-    public func readPixels(rect: SDL_Rect, format: PixelFormat) throws -> Surface {
+    public func readPixels(rect: Rect, format: PixelFormat) throws -> Surface {
         let height = Int(rect.h)
         let width = Int(rect.w)
         let pitch = width * Int(format.bytesPerPixel)
         let blankSurface = try Surface(width: width, height: height, format: format)
-        try withUnsafePointer(to: rect) { (rectPtr:UnsafePointer<SDL_Rect>) in
+        try withUnsafePointer(to: rect) { (rectPtr:UnsafePointer<Rect>) in
             try blankSurface.withUnsafeMutableBytes { (ptr:UnsafeMutableRawPointer) in
                 let pitch32 = Int32(pitch)
                 try SDL_RenderReadPixels(internalPointer, rectPtr, Uint32(format.format.rawValue), ptr, pitch32).sdlThrow(type: type(of: self))

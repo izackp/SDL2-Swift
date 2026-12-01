@@ -135,7 +135,7 @@ public final class Texture {
     
     /// Multiplies the texture's color by `color` when it is drawn (SDL_SetTextureColorMod).
     /// Alpha is ignored; use `setAlphaModulation`.
-    public func setColorModulation(_ color: SDL_Color) throws {
+    public func setColorModulation(_ color: Color) throws {
         try SDL_SetTextureColorMod(internalPointer, color.r, color.g, color.b).sdlThrow(type: type(of: self))
     }
     
@@ -153,9 +153,9 @@ public final class Texture {
     ///     - body: The closure is called with the pixel pointer and pitch.
     ///     - pointer: The pixel pointer.
     ///     - pitch: The pitch.
-    public func update(for rect: SDL_Rect? = nil, pixels: UnsafeRawBufferPointer, pitch: Int) throws {
+    public func update(for rect: Rect? = nil, pixels: UnsafeRawBufferPointer, pitch: Int) throws {
         if let rect = rect {
-            try withUnsafePointer(to: rect) { (idk:UnsafePointer<SDL_Rect>) in
+            try withUnsafePointer(to: rect) { (idk:UnsafePointer<Rect>) in
                 try SDL_UpdateTexture(internalPointer, idk, pixels.baseAddress, Int32(pitch)).sdlThrow(type: type(of: self))
             }
         } else {
@@ -171,9 +171,9 @@ public final class Texture {
     ///     - body: The closure is called with the pixel pointer and pitch.
     ///     - pointer: The pixel pointer.
     ///     - pitch: The pitch.
-    public func withUnsafeMutableBytes<Result>(for rect: SDL_Rect? = nil, _ body: (_ pointer: UnsafeMutableRawPointer, _ pitch: Int) throws -> Result) throws -> Result? {
+    public func withUnsafeMutableBytes<Result>(for rect: Rect? = nil, _ body: (_ pointer: UnsafeMutableRawPointer, _ pitch: Int) throws -> Result) throws -> Result? {
         
-        let rectPointer: UnsafeMutablePointer<SDL_Rect>?
+        let rectPointer: UnsafeMutablePointer<Rect>?
         if let rect = rect {
             rectPointer = UnsafeMutablePointer.allocate(capacity: 1)
             rectPointer?.pointee = rect
@@ -200,8 +200,8 @@ public final class Texture {
     }
     
     //NOTE: Must write into entire rect or risk uninitialized memory
-    func lockAndEditSurface(rect: SDL_Rect? = nil, _ body: (Surface) throws ->()) throws {
-        let rectPointer: UnsafeMutablePointer<SDL_Rect>?
+    func lockAndEditSurface(rect: Rect? = nil, _ body: (Surface) throws ->()) throws {
+        let rectPointer: UnsafeMutablePointer<Rect>?
         if let rect = rect {
             rectPointer = UnsafeMutablePointer.allocate(capacity: 1)
             rectPointer?.pointee = rect

@@ -84,25 +84,23 @@ public struct SDL {
     }
 }
 
-public extension SDL {
-    
-    /// Specific SDL subsystems. SDL defines these as macros (SDL_INIT_*), which API notes cannot
-    /// reach, so the set is spelled out here.
-    struct SubSystem: OptionSet, Sendable {
-        public let rawValue: UInt32
-        public init(rawValue: UInt32) { self.rawValue = rawValue }
+/// Specific SDL subsystems. SDL defines these as macros (SDL_INIT_*), which API notes cannot
+/// reach, so the set is spelled out here.
+public struct SubSystem: OptionSet, Sendable {
+    public let rawValue: UInt32
+    public init(rawValue: UInt32) { self.rawValue = rawValue }
 
-        public static let timer = SubSystem(rawValue: 0x00000001)
-        public static let audio = SubSystem(rawValue: 0x00000010)
-        /// Also initializes `events`.
-        public static let video = SubSystem(rawValue: 0x00000020)
-        /// Also initializes `events`.
-        public static let joystick = SubSystem(rawValue: 0x00000200)
-        public static let haptic = SubSystem(rawValue: 0x00001000)
-        /// Also initializes `joystick`.
-        public static let gameController = SubSystem(rawValue: 0x00002000)
-        public static let events = SubSystem(rawValue: 0x00004000)
-        public static let sensor = SubSystem(rawValue: 0x00008000)
-        public static let everything: SubSystem = [.timer, .audio, .video, .events, .joystick, .haptic, .gameController, .sensor]
-    }
+    public static let timer = SubSystem(rawValue: 0x00000001)
+    public static let audio = SubSystem(rawValue: 0x00000010)
+    /// Also initializes `events`.
+    public static let video = SubSystem(rawValue: 0x00000020)
+    /// Also initializes `events`.
+    public static let joystick = SubSystem(rawValue: 0x00000200)
+    public static let haptic = SubSystem(rawValue: 0x00001000)
+    /// Also initializes `joystick`.
+    public static let gameController = SubSystem(rawValue: 0x00002000)
+    public static let events = SubSystem(rawValue: 0x00004000)
+    public static let sensor = SubSystem(rawValue: 0x00008000)
+    public static let everything: SubSystem = [.timer, .audio, .video, .events, .joystick, .haptic, .gameController, .sensor]
 }
+

@@ -9,19 +9,19 @@ import SDL2
 /// replaced by one at a lower priority.
 public typealias HintPriority = SDL_HintPriority
 
+/// An SDL hint name. Open: SDL has hundreds of hints and adds more, so any name works
+/// through `init(rawValue:)`.
+public struct Hint: RawRepresentable, Hashable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    // SDL_HINT_* are #defines, which API notes cannot name; these read SDL's own strings.
+    public static let videoDriver = Hint(rawValue: SDL_HINT_VIDEODRIVER)
+    public static let renderDriver = Hint(rawValue: SDL_HINT_RENDER_DRIVER)
+    public static let timerResolution = Hint(rawValue: SDL_HINT_TIMER_RESOLUTION)
+}
+
 public extension SDL {
-
-    /// An SDL hint name. Open: SDL has hundreds of hints and adds more, so any name works
-    /// through `init(rawValue:)`.
-    struct Hint: RawRepresentable, Hashable, Sendable {
-        public let rawValue: String
-        public init(rawValue: String) { self.rawValue = rawValue }
-
-        // SDL_HINT_* are #defines, which API notes cannot name; these read SDL's own strings.
-        public static let videoDriver = Hint(rawValue: SDL_HINT_VIDEODRIVER)
-        public static let renderDriver = Hint(rawValue: SDL_HINT_RENDER_DRIVER)
-        public static let timerResolution = Hint(rawValue: SDL_HINT_TIMER_RESOLUTION)
-    }
 
     /// Set a hint (SDL_SetHintWithPriority). Returns false when a hint set at a higher
     /// priority blocks the change. `.normal` matches SDL_SetHint.

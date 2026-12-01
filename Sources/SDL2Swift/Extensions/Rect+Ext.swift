@@ -7,7 +7,7 @@
 
 import SDL2
 
-public extension SDL_Rect {
+public extension Rect {
     var left : Int32 {
         get { return x }
         set {

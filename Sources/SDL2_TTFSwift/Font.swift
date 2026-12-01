@@ -5,6 +5,7 @@
 //  Created by Isaac Paul on 6/24/22.
 //
 
+import SDL2
 import SDL2_TTF
 import SDL2Swift
 
@@ -276,73 +277,73 @@ public final class Font {
         return MeasureResult(extent: Int(extent), count: Int(count))
     }
     
-    public func renderSolid(_ str:String, foregroundColor:SDL_Color) throws -> Surface {
+    public func renderSolid(_ str:String, foregroundColor:Color) throws -> Surface {
         try str.toSurface {
             TTF_RenderUTF8_Solid(internalPointer, $0, foregroundColor)
         }
     }
     
-    public func renderSolidWrapped(_ str:String, foregroundColor:SDL_Color, wrapLengthPxs:UInt32) throws -> Surface {
+    public func renderSolidWrapped(_ str:String, foregroundColor:Color, wrapLengthPxs:UInt32) throws -> Surface {
         try str.toSurface {
             TTF_RenderUTF8_Solid_Wrapped(internalPointer, $0, foregroundColor, wrapLengthPxs)
         }
     }
     
-    public func renderLCD(_ str:String, foregroundColor:SDL_Color, backgroundColor:SDL_Color) throws -> Surface {
+    public func renderLCD(_ str:String, foregroundColor:Color, backgroundColor:Color) throws -> Surface {
         try str.toSurface {
             TTF_RenderUTF8_LCD(internalPointer, $0, foregroundColor, backgroundColor)
         }
     }
     
-    public func renderLCDWrapped(_ str:String, foregroundColor:SDL_Color, backgroundColor:SDL_Color, wrapLengthPxs:UInt32) throws -> Surface {
+    public func renderLCDWrapped(_ str:String, foregroundColor:Color, backgroundColor:Color, wrapLengthPxs:UInt32) throws -> Surface {
         try str.toSurface {
             TTF_RenderUTF8_LCD_Wrapped(internalPointer, $0, foregroundColor, backgroundColor, wrapLengthPxs)
         }
     }
     
-    public func renderShaded(_ str:String, foregroundColor:SDL_Color, backgroundColor:SDL_Color) throws -> Surface {
+    public func renderShaded(_ str:String, foregroundColor:Color, backgroundColor:Color) throws -> Surface {
         try str.toSurface {
             TTF_RenderUTF8_Shaded(internalPointer, $0, foregroundColor, backgroundColor)
         }
     }
     
-    public func renderShadedWrapped(_ str:String, foregroundColor:SDL_Color, backgroundColor:SDL_Color, wrapLengthPxs:UInt32) throws -> Surface {
+    public func renderShadedWrapped(_ str:String, foregroundColor:Color, backgroundColor:Color, wrapLengthPxs:UInt32) throws -> Surface {
         try str.toSurface {
             TTF_RenderUTF8_Shaded_Wrapped(internalPointer, $0, foregroundColor, backgroundColor, wrapLengthPxs)
         }
     }
     
-    public func renderBlended(_ str:String, foregroundColor:SDL_Color) throws -> Surface {
+    public func renderBlended(_ str:String, foregroundColor:Color) throws -> Surface {
         try str.toSurface {
             TTF_RenderUTF8_Blended(internalPointer, $0, foregroundColor)
         }
     }
     
-    public func renderBlendedWrapped(_ str:String, foregroundColor:SDL_Color, wrapLengthPxs:UInt32) throws -> Surface {
+    public func renderBlendedWrapped(_ str:String, foregroundColor:Color, wrapLengthPxs:UInt32) throws -> Surface {
         try str.toSurface {
             TTF_RenderUTF8_Blended_Wrapped(internalPointer, $0, foregroundColor, wrapLengthPxs)
         }
     }
     
-    public func renderGlyphShaded(_ c:Character,  foregroundColor:SDL_Color, backgroundColor:SDL_Color) throws -> Surface {
+    public func renderGlyphShaded(_ c:Character,  foregroundColor:Color, backgroundColor:Color) throws -> Surface {
         try c.toSurface { ch in
             TTF_RenderGlyph32_Shaded(internalPointer, ch, foregroundColor, backgroundColor)
         }
     }
     
-    public func renderGlyphBlended(_ c:Character,  foregroundColor:SDL_Color) throws -> Surface {
+    public func renderGlyphBlended(_ c:Character,  foregroundColor:Color) throws -> Surface {
         try c.toSurface { ch in
             TTF_RenderGlyph32_Blended(internalPointer, ch, foregroundColor)
         }
     }
     
-    public func renderGlyphLCD(_ c:Character,  foregroundColor:SDL_Color, backgroundColor:SDL_Color) throws -> Surface {
+    public func renderGlyphLCD(_ c:Character,  foregroundColor:Color, backgroundColor:Color) throws -> Surface {
         try c.toSurface { ch in
             TTF_RenderGlyph32_LCD(internalPointer, ch, foregroundColor, backgroundColor)
         }
     }
     
-    public func renderGlyphSolid(_ c:Character,  foregroundColor:SDL_Color) throws -> Surface {
+    public func renderGlyphSolid(_ c:Character,  foregroundColor:Color) throws -> Surface {
         try c.toSurface { ch in
             TTF_RenderGlyph32_Solid(internalPointer, ch, foregroundColor)
         }

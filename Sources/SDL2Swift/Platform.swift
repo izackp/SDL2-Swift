@@ -5,17 +5,17 @@
 
 import SDL2
 
+/// A video driver name. Open: the set depends on the platform and how SDL was built, so
+/// any name works through `init(rawValue:)`.
+public struct VideoDriver: RawRepresentable, Hashable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    /// SDL's video driver with no window system (DUMMYVID_DRIVER_NAME).
+    public static let dummy = VideoDriver(rawValue: "dummy")
+}
+
 public extension SDL {
-
-    /// A video driver name. Open: the set depends on the platform and how SDL was built, so
-    /// any name works through `init(rawValue:)`.
-    struct VideoDriver: RawRepresentable, Hashable, Sendable {
-        public let rawValue: String
-        public init(rawValue: String) { self.rawValue = rawValue }
-
-        /// SDL's video driver with no window system (DUMMYVID_DRIVER_NAME).
-        public static let dummy = VideoDriver(rawValue: "dummy")
-    }
 
     /// The initialized video driver (SDL_GetCurrentVideoDriver), or nil before the video
     /// subsystem is initialized.

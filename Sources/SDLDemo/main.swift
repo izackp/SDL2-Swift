@@ -77,11 +77,11 @@ func main() throws {
             try renderer.clear()
             
             let surface = try Surface(rgb: (0, 0, 0, 0), size: (width: 1, height: 1), depth: 32)
-            let color = SDL_Color(r: 25, g: 50, b: .max, a: .max / 2)
+            let color = Color(r: 25, g: 50, b: .max, a: .max / 2)
             try surface.fill(color: color)
             let surfaceTexture = try Texture(renderer: renderer, surface: surface)
             try surfaceTexture.setBlendMode(.alpha)
-            try renderer.copy(surfaceTexture, destination: SDL_Rect(x: 100, y: 100, w: 200, h: 200))
+            try renderer.copy(surfaceTexture, destination: Rect(x: 100, y: 100, w: 200, h: 200))
             
             // render to screen
             renderer.present()
