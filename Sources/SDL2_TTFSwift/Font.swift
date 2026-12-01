@@ -71,10 +71,23 @@ public final class Font {
     // MARK: - Properties
     
     internal let internalPointer: OpaquePointer
-    
+    /// The stream SDL_ttf reads glyphs from, for fonts opened from bytes. SDL_ttf reads it
+    /// lazily and does not own it, so it lives as long as the font; `deinit` closes the font
+    /// first, then this is released.
+    private let source: RWops?
+
     // MARK: - Initialization
     public init(fontPtr:OpaquePointer) {
         self.internalPointer = fontPtr
+        self.source = nil
+    }
+
+    /// Opens a font from bytes, for example a font file's contents. The bytes are copied.
+    public init<Bytes: Collection>(bytes:Bytes, ptSize:Int, index:Int = 0, hdpi:UInt32 = 0, vdpi:UInt32 = 0) throws where Bytes.Element == UInt8 {
+        let source = try RWops(copying: bytes)
+        let fontPtr = TTF_OpenFontIndexDPIRW(source.stream, 0, Int32(ptSize), CLong(index), hdpi, vdpi)
+        self.internalPointer = try fontPtr.sdlThrow(type: Font.self)
+        self.source = source
     }
     
     public convenience init(file:String, ptSize:Int, index:Int = 0, hdpi:UInt32 = 0, vdpi:UInt32 = 0) throws {
@@ -84,18 +97,6 @@ public final class Font {
             fontPtr = TTF_OpenFontIndexDPI(ptr, Int32(ptSize), CLong(index), hdpi, vdpi)
         }
         
-        let ptr = try fontPtr.sdlThrow(type: type(of: self))
-        self.init(fontPtr:ptr)
-    }
-    
-    /// Copies the bytes: SDL_ttf reads the font lazily, after the caller's buffer may be gone.
-    public convenience init(dataPtr:UnsafeRawBufferPointer, ptSize:Int, index:Int = 0, hdpi:UInt32 = 0, vdpi:UInt32 = 0) throws {
-        try self.init(rwops: try RWops(copying: dataPtr), ptSize: ptSize, index: index, hdpi: hdpi, vdpi: vdpi)
-    }
-
-    /// The font takes the stream: SDL_ttf closes it with the font, or right away if opening fails.
-    public convenience init(rwops:RWops, ptSize:Int, index:Int = 0, hdpi:UInt32 = 0, vdpi:UInt32 = 0) throws {
-        let fontPtr = TTF_OpenFontIndexDPIRW(try rwops.transferOwnership(), 1, Int32(ptSize), CLong(index), hdpi, vdpi)
         let ptr = try fontPtr.sdlThrow(type: type(of: self))
         self.init(fontPtr:ptr)
     }
@@ -110,21 +111,22 @@ public final class Font {
     }
     
     
-    public enum FontStyle: Int32, BitMaskOption {
-        
-        case normal = 0x00000000 //Always true
-        case bold = 0x00000001
-        case italic = 0x00000002
-        case underline = 0x00000004
-        case strikethrough = 0x00000008
+    /// TTF_STYLE_* macros, which API notes cannot reach. `[]` is the normal style.
+    public struct FontStyle: OptionSet, Sendable {
+        public let rawValue: Int32
+        public init(rawValue: Int32) { self.rawValue = rawValue }
+
+        public static let bold = FontStyle(rawValue: 0x01)
+        public static let italic = FontStyle(rawValue: 0x02)
+        public static let underline = FontStyle(rawValue: 0x04)
+        public static let strikethrough = FontStyle(rawValue: 0x08)
     }
     
-    public func getStyle() -> BitMaskOptionSet<FontStyle> {
-        let style = TTF_GetFontStyle(internalPointer)
-        return BitMaskOptionSet<FontStyle>(rawValue: style)
+    public func getStyle() -> FontStyle {
+        return FontStyle(rawValue: TTF_GetFontStyle(internalPointer))
     }
     
-    public func setStyle(_ style:BitMaskOptionSet<FontStyle>) {
+    public func setStyle(_ style:FontStyle) {
         TTF_SetFontStyle(internalPointer, style.rawValue)
     }
     

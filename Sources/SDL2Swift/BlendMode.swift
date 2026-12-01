@@ -7,18 +7,8 @@
 
 import SDL2
 
-// An enumeration of blend modes used in `Renderer.copy()` and drawing operations.
-public enum BlendMode: SDL_BlendMode.RawValue, BitMaskOption {
-    
-    /// No blending
-    case none = 0x0
-    
-    /// Alpha blending
-    case alpha = 0x00000001
-    
-    /// Additive blending
-    case additive = 0x00000002
-    
-    /// Color modulate
-    case modulate = 0x00000004
-}
+/// How `Renderer.copy()` and drawing operations combine source and destination pixels.
+///
+/// One mode at a time, not a bit set: `none`, `alpha`, `additive`, `modulate`, `multiply`.
+/// SDL's enum, imported as a closed Swift enum through `SDL2.apinotes`.
+public typealias BlendMode = SDL_BlendMode

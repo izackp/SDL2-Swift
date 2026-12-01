@@ -1,0 +1,104 @@
+# Tells the Swift importer how to read SDL's C enums, so the wrapper uses SDL's own types
+# instead of hand-written mirrors. Without notes, Swift imports a C enum as an open struct
+# with a raw value: no exhaustive switch and no OptionSet.
+#   NSOptions     a bit set: imported as a Swift OptionSet.
+#   NSClosedEnum  one value of a fixed list: imported as a Swift enum, switched exhaustively.
+# SwiftName gives each case a Swift name; it is also the name the wrapper exposes.
+Name: SDL2
+Tags:
+- Name: SDL_BlendMode
+  EnumKind: NSClosedEnum
+- Name: SDL_RendererFlags
+  EnumKind: NSOptions
+- Name: SDL_RendererFlip
+  EnumKind: NSOptions
+- Name: SDL_TextureAccess
+  EnumKind: NSClosedEnum
+- Name: SDL_WindowFlags
+  EnumKind: NSOptions
+Enumerators:
+# SDL_BlendMode. Custom modes from SDL_ComposeCustomBlendMode are not cases of this enum.
+- Name: SDL_BLENDMODE_NONE
+  SwiftName: none
+- Name: SDL_BLENDMODE_BLEND
+  SwiftName: alpha
+- Name: SDL_BLENDMODE_ADD
+  SwiftName: additive
+- Name: SDL_BLENDMODE_MOD
+  SwiftName: modulate
+- Name: SDL_BLENDMODE_MUL
+  SwiftName: multiply
+- Name: SDL_BLENDMODE_INVALID
+  SwiftName: invalid
+# SDL_RendererFlags
+- Name: SDL_RENDERER_SOFTWARE
+  SwiftName: software
+- Name: SDL_RENDERER_ACCELERATED
+  SwiftName: accelerated
+- Name: SDL_RENDERER_PRESENTVSYNC
+  SwiftName: presentVSync
+- Name: SDL_RENDERER_TARGETTEXTURE
+  SwiftName: targetTexture
+# SDL_RendererFlip. SDL_FLIP_NONE is 0, so Swift spells it [].
+- Name: SDL_FLIP_NONE
+  SwiftName: none
+- Name: SDL_FLIP_HORIZONTAL
+  SwiftName: horizontal
+- Name: SDL_FLIP_VERTICAL
+  SwiftName: vertical
+# SDL_TextureAccess
+- Name: SDL_TEXTUREACCESS_STATIC
+  SwiftName: static
+- Name: SDL_TEXTUREACCESS_STREAMING
+  SwiftName: streaming
+- Name: SDL_TEXTUREACCESS_TARGET
+  SwiftName: target
+# SDL_WindowFlags
+- Name: SDL_WINDOW_FULLSCREEN
+  SwiftName: fullscreen
+- Name: SDL_WINDOW_OPENGL
+  SwiftName: opengl
+- Name: SDL_WINDOW_SHOWN
+  SwiftName: shown
+- Name: SDL_WINDOW_HIDDEN
+  SwiftName: hidden
+- Name: SDL_WINDOW_BORDERLESS
+  SwiftName: borderless
+- Name: SDL_WINDOW_RESIZABLE
+  SwiftName: resizable
+- Name: SDL_WINDOW_MINIMIZED
+  SwiftName: minimized
+- Name: SDL_WINDOW_MAXIMIZED
+  SwiftName: maximized
+- Name: SDL_WINDOW_MOUSE_GRABBED
+  SwiftName: mouseGrabbed
+- Name: SDL_WINDOW_INPUT_FOCUS
+  SwiftName: inputFocus
+- Name: SDL_WINDOW_MOUSE_FOCUS
+  SwiftName: mouseFocus
+- Name: SDL_WINDOW_FULLSCREEN_DESKTOP
+  SwiftName: fullscreenDesktop
+- Name: SDL_WINDOW_FOREIGN
+  SwiftName: foreign
+- Name: SDL_WINDOW_ALLOW_HIGHDPI
+  SwiftName: allowHighDPI
+- Name: SDL_WINDOW_MOUSE_CAPTURE
+  SwiftName: mouseCapture
+- Name: SDL_WINDOW_ALWAYS_ON_TOP
+  SwiftName: alwaysOnTop
+- Name: SDL_WINDOW_SKIP_TASKBAR
+  SwiftName: skipTaskbar
+- Name: SDL_WINDOW_UTILITY
+  SwiftName: utility
+- Name: SDL_WINDOW_TOOLTIP
+  SwiftName: tooltip
+- Name: SDL_WINDOW_POPUP_MENU
+  SwiftName: popupMenu
+- Name: SDL_WINDOW_KEYBOARD_GRABBED
+  SwiftName: keyboardGrabbed
+- Name: SDL_WINDOW_VULKAN
+  SwiftName: vulkan
+- Name: SDL_WINDOW_METAL
+  SwiftName: metal
+- Name: SDL_WINDOW_INPUT_GRABBED
+  SwiftName: inputGrabbed

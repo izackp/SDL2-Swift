@@ -10,17 +10,9 @@ import SDL2
 /// SDL Texture
 public final class Texture {
     
-    public enum Access: Int32 {
-        
-        /// Changes rarely, not lockable.
-        case `static`
-        
-        /// Changes frequently, lockable.
-        case streaming
-        
-        /// Texture can be used as a render target
-        case target
-    }
+    /// How a texture may be used: `static` (changes rarely, not lockable), `streaming`
+    /// (changes often, lockable) or `target` (a render target). SDL_TextureAccess.
+    public typealias Access = SDL_TextureAccess
     
     /// SDL Texture Attributes
     public struct Attributes {
@@ -57,7 +49,7 @@ public final class Texture {
         
         let internalPointer = SDL_CreateTexture(renderer.internalPointer,
                                                       format.rawValue,
-                                                      access.rawValue,
+                                                      Int32(access.rawValue),
                                                       Int32(width),
                                                       Int32(height))
         
@@ -84,25 +76,27 @@ public final class Texture {
         var height = Int32()
         
         try SDL_QueryTexture(internalPointer, &format, &access, &width, &height).sdlThrow(type: type(of: self))
-        
+        guard let textureAccess = Texture.Access(rawValue: UInt32(access)) else {
+            throw SDLError(errorMessage: "Unknown texture access \(access)", debugInformation: nil)
+        }
+
         return Attributes(format: PixelFormat.Format(rawValue: format),
-                          access: Texture.Access(rawValue: access)!,
+                          access: textureAccess,
                           width: Int(width),
                           height: Int(height))
     }
     
     /// The blend mode used for texture copy operations.
-    public func blendMode() throws -> BitMaskOptionSet<BlendMode> {
+    public func blendMode() throws -> BlendMode {
         
-        var value = SDL_BlendMode(0)
+        var value = BlendMode.none
         try SDL_GetTextureBlendMode(internalPointer, &value).sdlThrow(type: type(of: self))
-        return BitMaskOptionSet<BlendMode>(rawValue: value.rawValue)
+        return value
     }
     
     /// Set the blend mode used for texture copy operations.
-    public func setBlendMode(_ newValue: BitMaskOptionSet<BlendMode>) throws {
-        let blendMode = SDL_BlendMode(newValue.rawValue)
-        try SDL_SetTextureBlendMode(internalPointer, blendMode).sdlThrow(type: type(of: self))
+    public func setBlendMode(_ newValue: BlendMode) throws {
+        try SDL_SetTextureBlendMode(internalPointer, newValue).sdlThrow(type: type(of: self))
     }
     
     /**

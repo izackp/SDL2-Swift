@@ -7,39 +7,6 @@
 
 import SDL2
 
-public enum RendererFlags: UInt32, BitMaskOption {
-    /**< The renderer is a software fallback */
-    case software = 0x00000001
-    /**< The renderer uses hardware acceleration */
-    case accelerated = 0x00000002
-    /**< Present is synchronized with the refresh rate */
-    case presentVSync = 0x00000004
-    /**< The renderer supports rendering to texture */
-    case targetTexture = 0x00000008
-}
-
-public final class RendererInfo {
-    // MARK: - Properties
-    public let name:String
-    public let flags:BitMaskOptionSet<RendererFlags>
-    public var textureFormats:[SDL_PixelFormatEnum] //TODO:
-    public let maxTextureWidth:Int
-    public let maxTextureHeight:Int
-    
-    init(_ cPOD:SDL_RendererInfo) {
-        name = String(cString: cPOD.name)
-        // A combination such as accelerated | presentVSync, so not a single RendererFlags case.
-        flags = BitMaskOptionSet<RendererFlags>(rawValue: cPOD.flags)
-        let numTextureFormats = Int(cPOD.num_texture_formats)
-        let tpl = cPOD.texture_formats
-        textureFormats = [tpl.0, tpl.1, tpl.2, tpl.3, tpl.4, tpl.5, tpl.6, tpl.7, tpl.8, tpl.9, tpl.10, tpl.11, tpl.12, tpl.13, tpl.14, tpl.15].prefix(numTextureFormats).map({
-            SDL_PixelFormatEnum(UInt32($0))
-        })
-        maxTextureWidth = Int(cPOD.max_texture_width)
-        maxTextureHeight = Int(cPOD.max_texture_height)
-    }
-}
-
 /// SDL Renderer
 public final class Renderer {
     
@@ -56,7 +23,7 @@ public final class Renderer {
     /// Create a 2D rendering context for a window.
     public init(window: Window,
                 driver: Renderer.Driver = .default,
-                options: BitMaskOptionSet<Renderer.Option> = []) throws {
+                options: Renderer.Option = []) throws {
         
         let internalPointer = SDL_CreateRenderer(window.internalPointer, Int32(driver.rawValue), options.rawValue)
         self.internalPointer = try internalPointer.sdlThrow(type: type(of: self))
@@ -100,20 +67,19 @@ public final class Renderer {
     }
     
     /// The blend mode used for drawing operations (Fill and Line).
-    public func drawBlendMode() throws -> BitMaskOptionSet<BlendMode> {
+    public func drawBlendMode() throws -> BlendMode {
         
-        var value = SDL_BlendMode(0)
-        SDL_GetRenderDrawBlendMode(internalPointer, &value)
-        return BitMaskOptionSet<BlendMode>(rawValue:value.rawValue)
+        var value = BlendMode.none
+        try SDL_GetRenderDrawBlendMode(internalPointer, &value).sdlThrow(type: type(of: self))
+        return value
     }
     
     /// Set the blend mode used for drawing operations (Fill and Line).
     ///
     /// - Note: If the blend mode is not supported, the closest supported mode is chosen.
-    public func setDrawBlendMode(_ newValue: BitMaskOptionSet<BlendMode>) throws {
+    public func setDrawBlendMode(_ newValue: BlendMode) throws {
         
-        let blendMode = SDL_BlendMode(newValue.rawValue)
-        try SDL_SetRenderDrawBlendMode(internalPointer, blendMode).sdlThrow(type: type(of: self))
+        try SDL_SetRenderDrawBlendMode(internalPointer, newValue).sdlThrow(type: type(of: self))
     }
     
     /// Set a device independent resolution for rendering
@@ -197,20 +163,12 @@ public final class Renderer {
         try SDL_RenderCopyF(internalPointer, texture.internalPointer, &s, &d).sdlThrow(type: type(of: self))
     }
     
-    public enum RendererFlip: SDL_RendererFlip.RawValue, BitMaskOption {
-        
-        case none = 0x00000000 //Always true
-        case horizontal = 0x00000001
-        case vertical = 0x00000002
-    }
-    
     /// Copy a portion of the texture to the current rendering target.
-    public func copyEx(_ texture: Texture, _ source: SDL_Rect, _ destination: SDL_Rect, _ angle:Double = 0, _ center:SDL_Point = SDL_Point(x: 0, y: 0), _ flip:BitMaskOptionSet<RendererFlip> = [.none]) throws {
+    public func copyEx(_ texture: Texture, _ source: SDL_Rect, _ destination: SDL_Rect, _ angle:Double = 0, _ center:SDL_Point = SDL_Point(x: 0, y: 0), _ flip:Flip = []) throws {
         var s = source
         var d = destination
         var c = center
-        let sdlFlip = SDL_RendererFlip(flip.rawValue)
-        try SDL_RenderCopyEx(internalPointer, texture.internalPointer, &s, &d, angle, &c, sdlFlip).sdlThrow(type: type(of: self))
+        try SDL_RenderCopyEx(internalPointer, texture.internalPointer, &s, &d, angle, &c, flip).sdlThrow(type: type(of: self))
     }
     
     /// Fill a rectangle on the current rendering target with the drawing color.
@@ -270,14 +228,11 @@ public final class Renderer {
         //let surface = try Surface(buffer, format.internalPointer.pointee, Int(rect.w), height)
     }
     
-    public func getInfo() throws -> RendererInfo {
+    /// The capabilities this renderer was created with, such as whether `present` waits for vsync.
+    public func getInfo() throws -> Info {
         var info = SDL_RendererInfo()
-        let errorNum = withUnsafeMutablePointer(to: &info) { ptr in
-            return SDL_GetRendererInfo(internalPointer, ptr)
-        }
-        try errorNum.sdlThrow(type: type(of: self))
-        let result = RendererInfo(info)
-        return result
+        try SDL_GetRendererInfo(internalPointer, &info).sdlThrow(type: type(of: self))
+        return Info(info)
     }
     
     public func getOutputSize() throws -> (Int, Int) {
@@ -293,22 +248,11 @@ public final class Renderer {
 
 public extension Renderer {
     
-    /// An enumeration of flags used when creating a rendering context.
-    enum Option: UInt32, BitMaskOption {
-        
-        /// The renderer is a software fallback.
-        case software = 0x00000001
-        
-        /// The renderer uses hardware acceleration.
-        case accelerated = 0x00000002
-        
-        /// Present is synchronized with the refresh rate
-        case presentVsync = 0x00000004
-        
-        /// The renderer supports rendering to texture
-        case targetTexture = 0x00000008
-    }
-    
+    /// Renderer capabilities, used both to request a renderer and to report one (SDL_RendererFlags).
+    typealias Option = SDL_RendererFlags
+
+    /// Mirroring applied by `copyEx`. `[]` draws unflipped.
+    typealias Flip = SDL_RendererFlip
 }
 
 public extension Renderer {
@@ -320,7 +264,7 @@ public extension Renderer {
         public let name: String
         
         /// Supported options.
-        public let options: BitMaskOptionSet<Renderer.Option>
+        public let options: Renderer.Option
         
         /// The number of available texture formats.
         public let formats: [PixelFormat.Format]
@@ -340,7 +284,7 @@ public extension Renderer {
         internal init(_ info: SDL_RendererInfo) {
             
             self.name = String(cString: info.name)
-            self.options = BitMaskOptionSet<Renderer.Option>(rawValue: info.flags)
+            self.options = Renderer.Option(rawValue: info.flags)
             self.maximumSize = (Int(info.max_texture_width), Int(info.max_texture_height))
             
             // copy formats array

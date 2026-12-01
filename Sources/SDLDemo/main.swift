@@ -12,7 +12,7 @@ if renderDrivers.isEmpty == false {
             print("Driver:", driver.rawValue)
             print("Name:", info.name)
             print("Options:")
-            info.options.forEach { print("  \($0)") }
+            print("  \(info.options)")
             print("Formats:")
             info.formats.forEach { print("  \($0)") }
             if info.maximumSize.width > 0 || info.maximumSize.height > 0 {
@@ -86,7 +86,7 @@ func main() throws {
             )
             try surface.fill(color: color)
             let surfaceTexture = try Texture(renderer: renderer, surface: surface)
-            try surfaceTexture.setBlendMode([BlendMode.alpha])
+            try surfaceTexture.setBlendMode(.alpha)
             try renderer.copy(surfaceTexture, destination: SDL_Rect(x: 100, y: 100, w: 200, h: 200))
             
             // render to screen

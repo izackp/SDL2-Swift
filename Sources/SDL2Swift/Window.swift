@@ -23,7 +23,7 @@ public final class Window {
     /// Create a window with the specified position, dimensions, and flags.
     public init(title: String,
                 frame: (x: Position, y: Position, width: Int, height: Int),
-                options: BitMaskOptionSet<Window.Option> = []) throws {
+                options: Window.Option = []) throws {
         
         let internalPointer = SDL_CreateWindow(title, frame.x.rawValue, frame.y.rawValue, Int32(frame.width), Int32(frame.height), options.rawValue)
         
@@ -185,66 +185,6 @@ public extension Window {
 
 public extension Window {
     
-    /// The flags on a window.
-    enum Option: UInt32, BitMaskOption {
-        
-        /// fullscreen window
-        case fullscreen = 0x00000001
-        
-        /// fullscreen window at the current desktop resolution
-        case fullscreenDesktop = 0x00001001 // ( SDL_WINDOW_FULLSCREEN | 0x00001000 )
-        
-        /// window usable with opengl context
-        case opengl = 0x00000002
-        
-        /// window is visible
-        case shown = 0x00000004
-        
-        /// window is not visible
-        case hidden = 0x00000008
-        
-        /// no window decoration
-        case borderless = 0x00000010
-        
-        /// window can be resized
-        case resizable = 0x00000020
-        
-        /// window is minimized
-        case minimized = 0x00000040
-        
-        /// window is maximized
-        case maximized = 0x00000080
-        
-        /// window has grabbed input focus
-        case inputGrabbed = 0x00000100
-        /// window has input focus
-        case inputFocus = 0x00000200
-        
-        /// window has mouse focus
-        case mouseFocus = 0x00000400
-        
-        /// window not created by sdl
-        case foreign = 0x00000800
-        
-        /// window should be created in retina / high-dpi mode if supported (>= sdl 2.0.1)
-        case allowRetina = 0x00002000
-        
-        /// window has mouse captured (unrelated to input_grabbed, >= sdl 2.0.4)
-        case mouseCapture = 0x00004000
-        
-        /// window should always be above others (x11 only, >= sdl 2.0.5)
-        case alwaysOnTop = 0x00008000
-        
-        /// window should not be added to the taskbar (x11 only, >= sdl 2.0.5)
-        case skipTaskbar = 0x00010000
-        
-        /// window should be treated as a utility window (x11 only, >= sdl 2.0.5)
-        case utility = 0x00020000
-        
-        /// window should be treated as a tooltip (x11 only, >= sdl 2.0.5)
-        case tooltip = 0x00040000
-        
-        // window should be treated as a popup menu (x11 only, >= sdl 2.0.5)
-        case popupMenu = 0x00080000
-    }
+    /// Window state and creation flags (SDL_WindowFlags), as an OptionSet.
+    typealias Option = SDL_WindowFlags
 }
