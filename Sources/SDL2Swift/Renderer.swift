@@ -21,14 +21,15 @@ public enum RendererFlags: UInt32, BitMaskOption {
 public final class RendererInfo {
     // MARK: - Properties
     public let name:String
-    public let flags:RendererFlags
+    public let flags:BitMaskOptionSet<RendererFlags>
     public var textureFormats:[SDL_PixelFormatEnum] //TODO:
     public let maxTextureWidth:Int
     public let maxTextureHeight:Int
     
     init(_ cPOD:SDL_RendererInfo) {
         name = String(cString: cPOD.name)
-        flags = RendererFlags(rawValue: cPOD.flags)!
+        // A combination such as accelerated | presentVSync, so not a single RendererFlags case.
+        flags = BitMaskOptionSet<RendererFlags>(rawValue: cPOD.flags)
         let numTextureFormats = Int(cPOD.num_texture_formats)
         let tpl = cPOD.texture_formats
         textureFormats = [tpl.0, tpl.1, tpl.2, tpl.3, tpl.4, tpl.5, tpl.6, tpl.7, tpl.8, tpl.9, tpl.10, tpl.11, tpl.12, tpl.13, tpl.14, tpl.15].prefix(numTextureFormats).map({

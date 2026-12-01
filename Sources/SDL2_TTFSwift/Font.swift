@@ -88,10 +88,14 @@ public final class Font {
         self.init(fontPtr:ptr)
     }
     
+    /// Copies the bytes: SDL_ttf reads the font lazily, after the caller's buffer may be gone.
     public convenience init(dataPtr:UnsafeRawBufferPointer, ptSize:Int, index:Int = 0, hdpi:UInt32 = 0, vdpi:UInt32 = 0) throws {
-        
-        let rwops = SDL_RWFromMem(UnsafeMutableRawPointer(mutating: dataPtr.baseAddress), Int32(dataPtr.count))
-        var fontPtr:OpaquePointer? = TTF_OpenFontIndexDPIRW(rwops, 0, Int32(ptSize), CLong(index), hdpi, vdpi)
+        try self.init(rwops: try RWops(copying: dataPtr), ptSize: ptSize, index: index, hdpi: hdpi, vdpi: vdpi)
+    }
+
+    /// The font takes the stream: SDL_ttf closes it with the font, or right away if opening fails.
+    public convenience init(rwops:RWops, ptSize:Int, index:Int = 0, hdpi:UInt32 = 0, vdpi:UInt32 = 0) throws {
+        let fontPtr = TTF_OpenFontIndexDPIRW(try rwops.transferOwnership(), 1, Int32(ptSize), CLong(index), hdpi, vdpi)
         let ptr = try fontPtr.sdlThrow(type: type(of: self))
         self.init(fontPtr:ptr)
     }

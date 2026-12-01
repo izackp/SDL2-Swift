@@ -70,7 +70,8 @@ public final class Surface {
     
     public init(bmpDataPtr:UnsafeMutableRawBufferPointer) throws {
         let rwops = SDL_RWFromMem(bmpDataPtr.baseAddress, Int32(bmpDataPtr.count))
-        let internalPointer = SDL_LoadBMP_RW(rwops, 0)
+        // SDL_LoadBMP_RW reads the whole image now, so it can close the borrowed stream (freesrc 1).
+        let internalPointer = SDL_LoadBMP_RW(rwops, 1)
         self.internalPointer = try internalPointer.sdlThrow(type: type(of: self))
         _skipFree = false
     }
