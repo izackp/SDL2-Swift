@@ -148,6 +148,30 @@ public final class Window {
         SDL_GetWindowSize(internalPointer, &width, &height)
         return (Int(width), Int(height))
     }
+
+    /// Switch between windowed and fullscreen.
+    public func setFullscreen(_ mode: FullscreenMode) throws {
+        let flags: Window.Option
+        switch mode {
+        case .windowed: flags = []
+        case .exclusive: flags = .fullscreen
+        case .desktop: flags = .fullscreenDesktop
+        }
+        try SDL_SetWindowFullscreen(internalPointer, flags.rawValue).sdlThrow(type: type(of: self))
+    }
+}
+
+public extension Window {
+
+    /// The modes `SDL_SetWindowFullscreen` accepts.
+    enum FullscreenMode: Sendable {
+        /// A normal window.
+        case windowed
+        /// Fullscreen with a video mode change.
+        case exclusive
+        /// Fullscreen at the desktop's resolution, without a mode change.
+        case desktop
+    }
 }
 
 // MARK: - Supporting Types
