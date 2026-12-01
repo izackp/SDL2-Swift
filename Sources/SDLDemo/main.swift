@@ -77,10 +77,7 @@ func main() throws {
             try renderer.clear()
             
             let surface = try Surface(rgb: (0, 0, 0, 0), size: (width: 1, height: 1), depth: 32)
-            let color = Color(
-                format: try PixelFormat(format: .argb8888),
-                red: 25, green: 50, blue: .max, alpha: .max / 2
-            )
+            let color = SDL_Color(r: 25, g: 50, b: .max, a: .max / 2)
             try surface.fill(color: color)
             let surfaceTexture = try Texture(renderer: renderer, surface: surface)
             try surfaceTexture.setBlendMode(.alpha)

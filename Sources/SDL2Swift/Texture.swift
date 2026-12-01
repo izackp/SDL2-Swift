@@ -133,10 +133,10 @@ public final class Texture {
         try SDL_SetTextureAlphaMod(internalPointer, alpha).sdlThrow(type: type(of: self))
     }
     
-    public func setColorModulation(_ color: Color) throws {
-        let format = try PixelFormat.init(format: .argb8888)
-        let (r, g, b, _) = color.components(for: format)
-        try SDL_SetTextureColorMod(internalPointer, r, g, b).sdlThrow(type: type(of: self))
+    /// Multiplies the texture's color by `color` when it is drawn (SDL_SetTextureColorMod).
+    /// Alpha is ignored; use `setAlphaModulation`.
+    public func setColorModulation(_ color: SDL_Color) throws {
+        try SDL_SetTextureColorMod(internalPointer, color.r, color.g, color.b).sdlThrow(type: type(of: self))
     }
     
     public func setColorModulation(_ r: UInt8, _ g: UInt8, _ b: UInt8) throws {

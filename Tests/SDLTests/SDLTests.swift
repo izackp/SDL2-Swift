@@ -58,6 +58,15 @@ class SDLTests: XCTestCase {
         XCTAssertEqual(try surface.convertSurface(format: .argb8888).width, 1)
     }
 
+    func testFillMapsColorThroughSurfaceFormat() throws {
+        for format in [PixelFormat.Format.rgba32, .argb32] {
+            let surface = try Surface(width: 1, height: 1, format: try PixelFormat(format: format))
+            try surface.fill(color: SDL_Color(r: 1, g: 2, b: 3, a: 4))
+            let bytes = try surface.withUnsafeMutableBytes { Array(UnsafeRawBufferPointer(start: $0, count: 4)) }
+            XCTAssertEqual(bytes, format == .rgba32 ? [1, 2, 3, 4] : [4, 1, 2, 3])
+        }
+    }
+
     static var allTests: [(String, (SDLTests) -> () throws -> Void)] = [
         ("testExample", testExample),
         ("testPerformanceCounterMeasuresElapsedTime", testPerformanceCounterMeasuresElapsedTime),
@@ -65,5 +74,6 @@ class SDLTests: XCTestCase {
         ("testPlatformInfo", testPlatformInfo),
         ("testNoErrorSetMeansNoError", testNoErrorSetMeansNoError),
         ("testRGBA32IsRGBAInMemory", testRGBA32IsRGBAInMemory),
+        ("testFillMapsColorThroughSurfaceFormat", testFillMapsColorThroughSurfaceFormat),
     ]
 }

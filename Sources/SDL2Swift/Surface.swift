@@ -176,13 +176,16 @@ public final class Surface {
         
     }
     
-    public func fill(rect: SDL_Rect? = nil, color: Color) throws {
+    /// Fills `rect`, or the whole surface, with `color` (SDL_FillRect). The color is mapped
+    /// to a pixel value in this surface's own format (SDL_MapRGBA).
+    public func fill(rect: SDL_Rect? = nil, color: SDL_Color) throws {
+        let pixel = SDL_MapRGBA(internalPointer.pointee.format, color.r, color.g, color.b, color.a)
         if let rect = rect {
             try withUnsafePointer(to: rect) { (idk:UnsafePointer<SDL_Rect>) in
-                try SDL_FillRect(internalPointer, idk, color.rawValue).sdlThrow(type: type(of: self))
+                try SDL_FillRect(internalPointer, idk, pixel).sdlThrow(type: type(of: self))
             }
         } else {
-            try SDL_FillRect(internalPointer, nil, color.rawValue).sdlThrow(type: type(of: self))
+            try SDL_FillRect(internalPointer, nil, pixel).sdlThrow(type: type(of: self))
         }
     }
     
