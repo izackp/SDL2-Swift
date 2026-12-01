@@ -1,4 +1,5 @@
 import XCTest
+import SDL2
 @testable import SDL2Swift
 
 class SDLTests: XCTestCase {
@@ -31,9 +32,28 @@ class SDLTests: XCTestCase {
         XCTAssertEqual(SDL.Hint.videoDriver.rawValue, "SDL_VIDEODRIVER")
     }
 
-    static var allTests: [(String, (SDLTests) -> () -> Void)] = [
+    func testPlatformInfo() throws {
+        SDL_ClearError()
+        let base = try SDL.basePath()
+        XCTAssertEqual(base?.last, "/")
+        XCTAssertNil(SDL.currentVideoDriver())
+        XCTAssertNotNil(SDL.environmentVariable("PATH"))
+        XCTAssertNil(SDL.environmentVariable("SDL2SWIFT_UNSET_VARIABLE"))
+    }
+
+    func testNoErrorSetMeansNoError() {
+        SDL_ClearError()
+        XCTAssertNil(SDLError.current())
+        _ = SDL_Error(SDL_ENOMEM) // SDL_SetError is variadic, unavailable in Swift
+        XCTAssertEqual(SDLError.current()?.errorMessage, "Out of memory")
+        XCTAssertNil(SDLError.current())
+    }
+
+    static var allTests: [(String, (SDLTests) -> () throws -> Void)] = [
         ("testExample", testExample),
         ("testPerformanceCounterMeasuresElapsedTime", testPerformanceCounterMeasuresElapsedTime),
         ("testHintPriorityBlocksLowerPriority", testHintPriorityBlocksLowerPriority),
+        ("testPlatformInfo", testPlatformInfo),
+        ("testNoErrorSetMeansNoError", testNoErrorSetMeansNoError),
     ]
 }

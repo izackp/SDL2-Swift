@@ -67,10 +67,11 @@ internal extension SDLError {
 
 internal extension SDLError {
     
-    /// Text for last reported error.
+    /// Text for last reported error, or nil when no error is set.
     static func current(debugInformation: DebugInformation? = nil) -> SDLError? {
-        
-        guard let cString = SDL_GetError()
+
+        // SDL_GetError returns "" (never NULL) when no error is set.
+        guard let cString = SDL_GetError(), cString.pointee != 0
             else { return nil }
         
         SDL_ClearError() // reset error
