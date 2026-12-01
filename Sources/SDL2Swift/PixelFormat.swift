@@ -111,10 +111,13 @@ public extension PixelFormat.Format {
     /// SDL_PIXELFORMAT_INDEX1MSB
     static let index1MSB = PixelFormat.Format(rawValue: UInt32(SDL_PIXELFORMAT_INDEX1MSB.rawValue))
     
-    #if os(macOS)
-    /// SDL_PIXELFORMAT_ARGB32
+    /// SDL_PIXELFORMAT_ARGB32: bytes A, R, G, B in memory. An alias whose packed value
+    /// depends on byte order, so it is read from SDL.
     static let argb32 = PixelFormat.Format(rawValue: UInt32(SDL_PIXELFORMAT_ARGB32.rawValue))
-    #endif
+
+    /// SDL_PIXELFORMAT_RGBA32: bytes R, G, B, A in memory. An alias whose packed value
+    /// depends on byte order, so it is read from SDL.
+    static let rgba32 = PixelFormat.Format(rawValue: UInt32(SDL_PIXELFORMAT_RGBA32.rawValue))
     
     /// SDL_PIXELFORMAT_ARGB8888
     static let argb8888 = PixelFormat.Format(rawValue: UInt32(SDL_PIXELFORMAT_ARGB8888.rawValue))

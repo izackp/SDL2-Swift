@@ -76,7 +76,8 @@ public final class Surface {
         _skipFree = false
     }
     
-    public init(_ data:[UInt8], _ format:SDL_PixelFormat, _ width:Int, _ height:Int, skipFree:Bool = false) throws {
+    public init(_ data:[UInt8], _ pixelFormat:PixelFormat, _ width:Int, _ height:Int, skipFree:Bool = false) throws {
+        let format = pixelFormat.internalPointer.pointee
         let widthC = Int32(width)
         let heightC = Int32(height)
         let bpp = Int32(format.BitsPerPixel)
@@ -195,8 +196,8 @@ public final class Surface {
         
     }
     
-    public func convertSurface(format: SDL_PixelFormatEnum) throws -> Surface {
-        let newPtr = try SDL_ConvertSurfaceFormat(internalPointer, UInt32(format.rawValue), 0).sdlThrow(type: type(of: self))
+    public func convertSurface(format: PixelFormat.Format) throws -> Surface {
+        let newPtr = try SDL_ConvertSurfaceFormat(internalPointer, format.rawValue, 0).sdlThrow(type: type(of: self))
         return Surface(ptr: newPtr)
     }
     /*

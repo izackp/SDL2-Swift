@@ -49,11 +49,21 @@ class SDLTests: XCTestCase {
         XCTAssertNil(SDLError.current())
     }
 
+    func testRGBA32IsRGBAInMemory() throws {
+        let format = try PixelFormat(format: .rgba32)
+        var pixel = SDL_MapRGBA(format.internalPointer, 1, 2, 3, 4)
+        let bytes = withUnsafeBytes(of: &pixel) { Array($0) }
+        XCTAssertEqual(bytes, [1, 2, 3, 4])
+        let surface = try Surface(width: 1, height: 1, format: format)
+        XCTAssertEqual(try surface.convertSurface(format: .argb8888).width, 1)
+    }
+
     static var allTests: [(String, (SDLTests) -> () throws -> Void)] = [
         ("testExample", testExample),
         ("testPerformanceCounterMeasuresElapsedTime", testPerformanceCounterMeasuresElapsedTime),
         ("testHintPriorityBlocksLowerPriority", testHintPriorityBlocksLowerPriority),
         ("testPlatformInfo", testPlatformInfo),
         ("testNoErrorSetMeansNoError", testNoErrorSetMeansNoError),
+        ("testRGBA32IsRGBAInMemory", testRGBA32IsRGBAInMemory),
     ]
 }
