@@ -25,13 +25,13 @@ public extension SDL {
     }
 
     /// The directory holding the application (SDL_GetBasePath), ending in a path separator.
-    /// Throws when SDL reports an error; nil when SDL cannot find the directory and reports
-    /// none (some Unix and macOS paths return NULL without setting one).
-    static func basePath(file: String = #file, function: String = #function, line: UInt = #line) throws -> String? {
+    /// Some Unix and macOS paths fail without setting an SDL error; those throw the wrapper's
+    /// own message.
+    static func basePath(file: String = #file, function: String = #function, line: UInt = #line) throws -> String {
         guard let path = SDL_GetBasePath() else {
             let debugInformation = SDLError.DebugInformation(file: file, type: SDL.self, function: function, line: line)
-            if let error = SDLError.current(debugInformation: debugInformation) { throw error }
-            return nil
+            throw SDLError.current(debugInformation: debugInformation)
+                ?? SDLError(errorMessage: "SDL could not determine the base path", debugInformation: debugInformation)
         }
         defer { SDL_free(path) }
         return String(cString: path)

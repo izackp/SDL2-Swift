@@ -35,7 +35,7 @@ class SDLTests: XCTestCase {
     func testPlatformInfo() throws {
         SDL_ClearError()
         let base = try SDL.basePath()
-        XCTAssertEqual(base?.last, "/")
+        XCTAssertEqual(base.last, "/")
         XCTAssertNil(SDL.currentVideoDriver())
         XCTAssertNotNil(SDL.environmentVariable("PATH"))
         XCTAssertNil(SDL.environmentVariable("SDL2SWIFT_UNSET_VARIABLE"))
