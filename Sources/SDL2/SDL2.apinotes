@@ -3,11 +3,24 @@
 # with a raw value: no exhaustive switch and no OptionSet.
 #   NSOptions     a bit set: imported as a Swift OptionSet.
 #   NSClosedEnum  one value of a fixed list: imported as a Swift enum, switched exhaustively.
+#                 init(rawValue:) returns nil for a value outside the list.
+#   NSEnum        one value of a list SDL may extend: imported as an open Swift enum. It holds
+#                 values the headers don't name, and a switch needs `@unknown default`.
+# Values SDL sends at runtime (events, keycodes) use NSEnum: the SDL library loaded at runtime
+# can be newer than these headers, and a closed enum holding an unlisted value is undefined.
 # SwiftName gives each case a Swift name; it is also the name the wrapper exposes.
 Name: SDL2
 Tags:
 - Name: SDL_BlendMode
   EnumKind: NSClosedEnum
+- Name: SDL_GameControllerAxis
+  EnumKind: NSEnum
+- Name: SDL_GameControllerButton
+  EnumKind: NSEnum
+- Name: SDL_KeyCode
+  EnumKind: NSEnum
+- Name: SDL_WindowEventID
+  EnumKind: NSEnum
 - Name: SDL_RendererFlags
   EnumKind: NSOptions
 - Name: SDL_RendererFlip
@@ -102,3 +115,200 @@ Enumerators:
   SwiftName: metal
 - Name: SDL_WINDOW_INPUT_GRABBED
   SwiftName: inputGrabbed
+# SDL_WindowEventID
+- Name: SDL_WINDOWEVENT_NONE
+  SwiftName: none
+- Name: SDL_WINDOWEVENT_SHOWN
+  SwiftName: shown
+- Name: SDL_WINDOWEVENT_HIDDEN
+  SwiftName: hidden
+- Name: SDL_WINDOWEVENT_EXPOSED
+  SwiftName: exposed
+- Name: SDL_WINDOWEVENT_MOVED
+  SwiftName: moved
+- Name: SDL_WINDOWEVENT_RESIZED
+  SwiftName: resized
+- Name: SDL_WINDOWEVENT_SIZE_CHANGED
+  SwiftName: sizeChanged
+- Name: SDL_WINDOWEVENT_MINIMIZED
+  SwiftName: minimized
+- Name: SDL_WINDOWEVENT_MAXIMIZED
+  SwiftName: maximized
+- Name: SDL_WINDOWEVENT_RESTORED
+  SwiftName: restored
+- Name: SDL_WINDOWEVENT_ENTER
+  SwiftName: mouseEnter
+- Name: SDL_WINDOWEVENT_LEAVE
+  SwiftName: mouseLeave
+- Name: SDL_WINDOWEVENT_FOCUS_GAINED
+  SwiftName: focusGained
+- Name: SDL_WINDOWEVENT_FOCUS_LOST
+  SwiftName: focusLost
+- Name: SDL_WINDOWEVENT_CLOSE
+  SwiftName: close
+- Name: SDL_WINDOWEVENT_TAKE_FOCUS
+  SwiftName: takeFocus
+- Name: SDL_WINDOWEVENT_HIT_TEST
+  SwiftName: hitTest
+- Name: SDL_WINDOWEVENT_ICCPROF_CHANGED
+  SwiftName: iccProfileChanged
+- Name: SDL_WINDOWEVENT_DISPLAY_CHANGED
+  SwiftName: displayChanged
+# SDL_GameControllerButton
+- Name: SDL_CONTROLLER_BUTTON_INVALID
+  SwiftName: invalid
+- Name: SDL_CONTROLLER_BUTTON_A
+  SwiftName: a
+- Name: SDL_CONTROLLER_BUTTON_B
+  SwiftName: b
+- Name: SDL_CONTROLLER_BUTTON_X
+  SwiftName: x
+- Name: SDL_CONTROLLER_BUTTON_Y
+  SwiftName: "y"
+- Name: SDL_CONTROLLER_BUTTON_BACK
+  SwiftName: back
+- Name: SDL_CONTROLLER_BUTTON_GUIDE
+  SwiftName: guide
+- Name: SDL_CONTROLLER_BUTTON_START
+  SwiftName: start
+- Name: SDL_CONTROLLER_BUTTON_LEFTSTICK
+  SwiftName: leftStick
+- Name: SDL_CONTROLLER_BUTTON_RIGHTSTICK
+  SwiftName: rightStick
+- Name: SDL_CONTROLLER_BUTTON_LEFTSHOULDER
+  SwiftName: leftShoulder
+- Name: SDL_CONTROLLER_BUTTON_RIGHTSHOULDER
+  SwiftName: rightShoulder
+- Name: SDL_CONTROLLER_BUTTON_DPAD_UP
+  SwiftName: dpadUp
+- Name: SDL_CONTROLLER_BUTTON_DPAD_DOWN
+  SwiftName: dpadDown
+- Name: SDL_CONTROLLER_BUTTON_DPAD_LEFT
+  SwiftName: dpadLeft
+- Name: SDL_CONTROLLER_BUTTON_DPAD_RIGHT
+  SwiftName: dpadRight
+- Name: SDL_CONTROLLER_BUTTON_MISC1
+  SwiftName: misc1
+- Name: SDL_CONTROLLER_BUTTON_PADDLE1
+  SwiftName: paddle1
+- Name: SDL_CONTROLLER_BUTTON_PADDLE2
+  SwiftName: paddle2
+- Name: SDL_CONTROLLER_BUTTON_PADDLE3
+  SwiftName: paddle3
+- Name: SDL_CONTROLLER_BUTTON_PADDLE4
+  SwiftName: paddle4
+- Name: SDL_CONTROLLER_BUTTON_TOUCHPAD
+  SwiftName: touchpad
+- Name: SDL_CONTROLLER_BUTTON_MAX
+  SwiftName: max
+# SDL_GameControllerAxis
+- Name: SDL_CONTROLLER_AXIS_INVALID
+  SwiftName: invalid
+- Name: SDL_CONTROLLER_AXIS_LEFTX
+  SwiftName: leftX
+- Name: SDL_CONTROLLER_AXIS_LEFTY
+  SwiftName: leftY
+- Name: SDL_CONTROLLER_AXIS_RIGHTX
+  SwiftName: rightX
+- Name: SDL_CONTROLLER_AXIS_RIGHTY
+  SwiftName: rightY
+- Name: SDL_CONTROLLER_AXIS_TRIGGERLEFT
+  SwiftName: triggerLeft
+- Name: SDL_CONTROLLER_AXIS_TRIGGERRIGHT
+  SwiftName: triggerRight
+- Name: SDL_CONTROLLER_AXIS_MAX
+  SwiftName: max
+# SDL_KeyCode. Only keys without a character are named; a printable key's value is its
+# character (SDLK_a is 97), so read it from rawValue.
+- Name: SDLK_UP
+  SwiftName: up
+- Name: SDLK_DOWN
+  SwiftName: down
+- Name: SDLK_LEFT
+  SwiftName: left
+- Name: SDLK_RIGHT
+  SwiftName: right
+- Name: SDLK_SPACE
+  SwiftName: space
+- Name: SDLK_RETURN
+  SwiftName: returnKey
+- Name: SDLK_ESCAPE
+  SwiftName: escape
+- Name: SDLK_TAB
+  SwiftName: tab
+- Name: SDLK_BACKSPACE
+  SwiftName: backspace
+- Name: SDLK_DELETE
+  SwiftName: delete
+- Name: SDLK_INSERT
+  SwiftName: insert
+- Name: SDLK_HOME
+  SwiftName: home
+- Name: SDLK_END
+  SwiftName: end
+- Name: SDLK_PAGEUP
+  SwiftName: pageUp
+- Name: SDLK_PAGEDOWN
+  SwiftName: pageDown
+- Name: SDLK_LSHIFT
+  SwiftName: leftShift
+- Name: SDLK_RSHIFT
+  SwiftName: rightShift
+- Name: SDLK_LCTRL
+  SwiftName: leftControl
+- Name: SDLK_RCTRL
+  SwiftName: rightControl
+- Name: SDLK_LALT
+  SwiftName: leftAlt
+- Name: SDLK_RALT
+  SwiftName: rightAlt
+- Name: SDLK_LGUI
+  SwiftName: leftGUI
+- Name: SDLK_RGUI
+  SwiftName: rightGUI
+- Name: SDLK_F1
+  SwiftName: f1
+- Name: SDLK_F2
+  SwiftName: f2
+- Name: SDLK_F3
+  SwiftName: f3
+- Name: SDLK_F4
+  SwiftName: f4
+- Name: SDLK_F5
+  SwiftName: f5
+- Name: SDLK_F6
+  SwiftName: f6
+- Name: SDLK_F7
+  SwiftName: f7
+- Name: SDLK_F8
+  SwiftName: f8
+- Name: SDLK_F9
+  SwiftName: f9
+- Name: SDLK_F10
+  SwiftName: f10
+- Name: SDLK_F11
+  SwiftName: f11
+- Name: SDLK_F12
+  SwiftName: f12
+- Name: SDLK_KP_0
+  SwiftName: keypad0
+- Name: SDLK_KP_1
+  SwiftName: keypad1
+- Name: SDLK_KP_2
+  SwiftName: keypad2
+- Name: SDLK_KP_3
+  SwiftName: keypad3
+- Name: SDLK_KP_4
+  SwiftName: keypad4
+- Name: SDLK_KP_5
+  SwiftName: keypad5
+- Name: SDLK_KP_6
+  SwiftName: keypad6
+- Name: SDLK_KP_7
+  SwiftName: keypad7
+- Name: SDLK_KP_8
+  SwiftName: keypad8
+- Name: SDLK_KP_9
+  SwiftName: keypad9
+- Name: SDLK_KP_ENTER
+  SwiftName: keypadEnter

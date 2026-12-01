@@ -50,28 +50,25 @@ func main() throws {
     
     var frame = 0
     
-    var event = SDL_Event()
-    
     var needsDisplay = true
     
     while isRunning {
         
-        SDL_PollEvent(&event)
-        
         // increment ticker
         frame += 1
         let startTime = SDL_GetTicks()
-        let eventType = SDL_EventType(rawValue: unsafeBitCast(event.type, to: SDL_EventType.RawValue.self))
-        
-        switch eventType {
-        case SDL_QUIT, SDL_APP_TERMINATING:
-            isRunning = false
-        case SDL_WINDOWEVENT:
-            if event.window.event == UInt8(SDL_WINDOWEVENT_SIZE_CHANGED.rawValue) {
+
+        while let event = Event.poll() {
+            switch event {
+            case .quit:
+                isRunning = false
+            case .other(let type) where type == SDL_APP_TERMINATING.rawValue:
+                isRunning = false
+            case .window(let window) where window.id == .sizeChanged:
                 needsDisplay = true
+            default:
+                break
             }
-        default:
-            break
         }
         
         if needsDisplay {
