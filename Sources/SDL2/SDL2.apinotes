@@ -43,6 +43,9 @@ Tags:
 - Name: SDL_WindowFlags
   EnumKind: NSOptions
   SwiftName: WindowFlags
+- Name: SDL_AudioStatus
+  EnumKind: NSEnum
+  SwiftName: AudioStatus
 # Log categories and priorities. Open: apps define categories from SDL_LOG_CATEGORY_CUSTOM up,
 # and a newer SDL may add priorities.
 - Name: SDL_LogCategory
@@ -65,6 +68,13 @@ Tags:
 - Name: SDL_FPoint
   SwiftName: FPoint
 Enumerators:
+# SDL_AudioStatus
+- Name: SDL_AUDIO_STOPPED
+  SwiftName: stopped
+- Name: SDL_AUDIO_PLAYING
+  SwiftName: playing
+- Name: SDL_AUDIO_PAUSED
+  SwiftName: paused
 # SDL_LogCategory
 - Name: SDL_LOG_CATEGORY_APPLICATION
   SwiftName: application

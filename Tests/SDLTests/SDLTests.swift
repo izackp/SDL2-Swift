@@ -67,6 +67,43 @@ class SDLTests: XCTestCase {
         }
     }
 
+    func testLogOutputReceivesMessages() {
+        final class Received: @unchecked Sendable { var messages: [String] = [] }
+        let received = Received()
+        Log.setOutput { _, priority, text in
+            if priority == .info { received.messages.append(text) }
+        }
+        Log.info(.application, "100% sure")
+        Log.setOutput(nil)
+        Log.info(.application, "after reset")
+        XCTAssertEqual(received.messages, ["100% sure"])
+    }
+
+    func testAudioDeviceQueueAndCallback() throws {
+        try SDL.initializeAudio(driver: .dummy)
+        defer { SDL.quitAudio() }
+        XCTAssertEqual(SDL.currentAudioDriver(), .dummy)
+        let spec = AudioSpec(frequency: 48_000, format: .s16, channels: 2, samples: 512)
+
+        let queued = try AudioDevice(desired: spec)
+        XCTAssertEqual(queued.spec, spec)
+        let bytes = [UInt8](repeating: 0, count: 64)
+        try bytes.withUnsafeBytes { try queued.queue($0) }
+        XCTAssertEqual(queued.queuedByteCount(), 64)
+
+        final class Calls: @unchecked Sendable { var count = SDL_atomic_t() }
+        let calls = Calls()
+        let fed = try AudioDevice(desired: spec) { buffer in
+            buffer.initializeMemory(as: UInt8.self, repeating: 0)
+            SDL_AtomicAdd(&calls.count, 1)
+        }
+        XCTAssertThrowsError(try bytes.withUnsafeBytes { try fed.queue($0) })
+        fed.setPaused(false)
+        XCTAssertEqual(fed.status(), .playing)
+        for _ in 0 ..< 200 where SDL_AtomicGet(&calls.count) == 0 { SDL.delay(milliseconds: 10) }
+        XCTAssertGreaterThan(SDL_AtomicGet(&calls.count), 0)
+    }
+
     static var allTests: [(String, (SDLTests) -> () throws -> Void)] = [
         ("testExample", testExample),
         ("testPerformanceCounterMeasuresElapsedTime", testPerformanceCounterMeasuresElapsedTime),
@@ -75,5 +112,7 @@ class SDLTests: XCTestCase {
         ("testNoErrorSetMeansNoError", testNoErrorSetMeansNoError),
         ("testRGBA32IsRGBAInMemory", testRGBA32IsRGBAInMemory),
         ("testFillMapsColorThroughSurfaceFormat", testFillMapsColorThroughSurfaceFormat),
+        ("testLogOutputReceivesMessages", testLogOutputReceivesMessages),
+        ("testAudioDeviceQueueAndCallback", testAudioDeviceQueueAndCallback),
     ]
 }
