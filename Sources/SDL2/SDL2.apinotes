@@ -17,6 +17,8 @@ Tags:
   EnumKind: NSEnum
 - Name: SDL_GameControllerButton
   EnumKind: NSEnum
+- Name: SDL_HintPriority
+  EnumKind: NSClosedEnum
 - Name: SDL_KeyCode
   EnumKind: NSEnum
 - Name: SDL_WindowEventID
@@ -218,6 +220,13 @@ Enumerators:
   SwiftName: triggerRight
 - Name: SDL_CONTROLLER_AXIS_MAX
   SwiftName: max
+# SDL_HintPriority. Closed: only passed to SDL, never received from it.
+- Name: SDL_HINT_DEFAULT
+  SwiftName: default
+- Name: SDL_HINT_NORMAL
+  SwiftName: normal
+- Name: SDL_HINT_OVERRIDE
+  SwiftName: override
 # SDL_KeyCode. Only keys without a character are named; a printable key's value is its
 # character (SDLK_a is 97), so read it from rawValue.
 - Name: SDLK_UP

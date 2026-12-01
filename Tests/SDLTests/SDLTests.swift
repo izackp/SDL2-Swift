@@ -22,8 +22,18 @@ class SDLTests: XCTestCase {
     }
 
 
+    func testHintPriorityBlocksLowerPriority() {
+        let hint = SDL.Hint(rawValue: "SDL2SWIFT_TEST_HINT")
+        XCTAssertNil(SDL.hint(hint))
+        XCTAssertTrue(SDL.setHint(hint, "a", priority: .override))
+        XCTAssertFalse(SDL.setHint(hint, "b"))
+        XCTAssertEqual(SDL.hint(hint), "a")
+        XCTAssertEqual(SDL.Hint.videoDriver.rawValue, "SDL_VIDEODRIVER")
+    }
+
     static var allTests: [(String, (SDLTests) -> () -> Void)] = [
         ("testExample", testExample),
         ("testPerformanceCounterMeasuresElapsedTime", testPerformanceCounterMeasuresElapsedTime),
+        ("testHintPriorityBlocksLowerPriority", testHintPriorityBlocksLowerPriority),
     ]
 }
