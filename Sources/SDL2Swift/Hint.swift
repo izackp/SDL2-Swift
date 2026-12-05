@@ -19,6 +19,8 @@ public struct Hint: RawRepresentable, Hashable, Sendable {
     public static let videoDriver = Hint(rawValue: SDL_HINT_VIDEODRIVER)
     public static let renderDriver = Hint(rawValue: SDL_HINT_RENDER_DRIVER)
     public static let timerResolution = Hint(rawValue: SDL_HINT_TIMER_RESOLUTION)
+    /// "1" stops SDL_Init from installing SIGINT/SIGTERM handlers that turn the signals into SDL_QUIT.
+    public static let noSignalHandlers = Hint(rawValue: SDL_HINT_NO_SIGNAL_HANDLERS)
 }
 
 public extension SDL {
