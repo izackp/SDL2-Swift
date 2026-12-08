@@ -20,7 +20,13 @@ public final class GameController {
     /// Open the game controller at an SDL device index.
     public init(index: Int32) throws {
         let internalPointer = try SDL_GameControllerOpen(index).sdlThrow(type: type(of: self))
-        let joystick = try SDL_GameControllerGetJoystick(internalPointer).sdlThrow(type: type(of: self))
+        let joystick: OpaquePointer
+        do {
+            joystick = try SDL_GameControllerGetJoystick(internalPointer).sdlThrow(type: type(of: self))
+        } catch {
+            SDL_GameControllerClose(internalPointer)
+            throw error
+        }
         let instanceID = SDL_JoystickInstanceID(joystick)
 
         guard instanceID >= 0 else {
