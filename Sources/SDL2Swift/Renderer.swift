@@ -87,6 +87,35 @@ public final class Renderer {
         
         try SDL_RenderSetLogicalSize(internalPointer, width, height).sdlThrow(type: type(of: self))
     }
+
+    /// Set the viewport for rendering. A nil rectangle restores the whole render target.
+    public func setViewport(_ rect: Rect?) throws {
+        guard var rect else {
+            try SDL_RenderSetViewport(internalPointer, nil).sdlThrow(type: type(of: self))
+            return
+        }
+        try SDL_RenderSetViewport(internalPointer, &rect).sdlThrow(type: type(of: self))
+    }
+
+    /// The current viewport for rendering.
+    public func getViewport() -> Rect {
+        var rect = Rect()
+        SDL_RenderGetViewport(internalPointer, &rect)
+        return rect
+    }
+
+    /// Set the horizontal and vertical scale used by rendering operations.
+    public func setScale(x: Float, y: Float) throws {
+        try SDL_RenderSetScale(internalPointer, x, y).sdlThrow(type: type(of: self))
+    }
+
+    /// The current horizontal and vertical rendering scale.
+    public func getScale() -> (x: Float, y: Float) {
+        var x: Float = 1
+        var y: Float = 1
+        SDL_RenderGetScale(internalPointer, &x, &y)
+        return (x, y)
+    }
     
     public func setClipRect(_ rect:Rect?) throws {
         guard var copy = rect else {
