@@ -70,7 +70,8 @@ public enum Mixer {
         var format: UInt16 = 0
         var channels: Int32 = 0
         guard Mix_QuerySpec(&frequency, &format, &channels) != 0 else {
-            try Int32(-1).sdlThrow(type: Mixer.self)
+            // Mix_QuerySpec sets no SDL error when the device is closed.
+            try Int32(-1).sdlThrow(type: Mixer.self, msg: "SDL_mixer has not opened the audio device")
             return MixerSpec(frequency: 0, format: AudioFormat(rawValue: 0), channels: 0)
         }
         return MixerSpec(frequency: frequency, format: AudioFormat(rawValue: format), channels: channels)
