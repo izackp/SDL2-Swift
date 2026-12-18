@@ -11,6 +11,9 @@ let package = Package(
         .library(
             name: "SDL2_TTFSwift",
             targets: ["SDL2_TTFSwift"]),
+        .library(
+            name: "SDL2_MixerSwift",
+            targets: ["SDL2_MixerSwift"]),
         .executable(
             name: "SDLDemo",
             targets: ["SDLDemo"]),
@@ -25,6 +28,9 @@ let package = Package(
         .target(
             name: "SDL2_TTFSwift",
             dependencies: ["SDL2Swift", "SDL2_TTF"]),
+        .target(
+            name: "SDL2_MixerSwift",
+            dependencies: ["SDL2Swift", "SDL2_Mixer"]),
         .systemLibrary(
             name: "SDL2",
             pkgConfig: "sdl2",
@@ -56,6 +62,10 @@ let package = Package(
         .testTarget(
             name: "SDLTests",
             dependencies: ["SDL2Swift"]),
+        .testTarget(
+            name: "MixerTests",
+            dependencies: ["SDL2Swift", "SDL2_MixerSwift"],
+            resources: [.copy("Fixtures")]),
         ],
     swiftLanguageVersions: [.v5]
 )
