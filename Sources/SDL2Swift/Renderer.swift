@@ -203,14 +203,13 @@ public final class Renderer {
     /// Fill a rectangle on the current rendering target with the drawing color.
     public func fill(rect: Rect? = nil) throws {
         
-        let rectPointer: UnsafePointer<Rect>?
-        if let rect = rect {
-            rectPointer = withUnsafePointer(to: rect) { $0 }
+        // The pointer is only valid inside the closure. Returning it out of the closure worked in
+        // debug builds and drew garbage rectangles in optimized ones.
+        if var rect = rect {
+            try SDL_RenderFillRect(internalPointer, &rect).sdlThrow(type: type(of: self))
         } else {
-            rectPointer = nil
+            try SDL_RenderFillRect(internalPointer, nil).sdlThrow(type: type(of: self))
         }
-        
-        try SDL_RenderFillRect(internalPointer, rectPointer).sdlThrow(type: type(of: self))
     }
     
     public func drawPoint(x:Int32, y:Int32) throws {
