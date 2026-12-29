@@ -199,6 +199,15 @@ public final class Renderer {
         var c = center
         try SDL_RenderCopyEx(internalPointer, texture.internalPointer, &s, &d, angle, &c, flip).sdlThrow(type: type(of: self))
     }
+
+    /// Copy a portion of the texture to the current rendering target.
+    public func copyExF(_ texture: Texture, _ source: Rect, _ destination: FRect, _ angle: Double = 0,
+                        _ center: FPoint = FPoint(x: 0, y: 0), _ flip: Flip = []) throws {
+        var s = source
+        var d = destination
+        var c = center
+        try SDL_RenderCopyExF(internalPointer, texture.internalPointer, &s, &d, angle, &c, flip).sdlThrow(type: type(of: self))
+    }
     
     /// Fill a rectangle on the current rendering target with the drawing color.
     public func fill(rect: Rect? = nil) throws {

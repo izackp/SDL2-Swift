@@ -40,6 +40,9 @@ Tags:
 - Name: SDL_TextureAccess
   EnumKind: NSClosedEnum
   SwiftName: TextureAccess
+- Name: SDL_ScaleMode
+  EnumKind: NSClosedEnum
+  SwiftName: TextureScaleMode
 - Name: SDL_WindowFlags
   EnumKind: NSOptions
   SwiftName: WindowFlags

@@ -98,6 +98,18 @@ public final class Texture {
     public func setBlendMode(_ newValue: BlendMode) throws {
         try SDL_SetTextureBlendMode(internalPointer, newValue).sdlThrow(type: type(of: self))
     }
+
+    /// The scale mode used for texture scaling.
+    public func scaleMode() throws -> TextureScaleMode {
+        var value = TextureScaleMode.nearest
+        try SDL_GetTextureScaleMode(internalPointer, &value).sdlThrow(type: type(of: self))
+        return value
+    }
+
+    /// Set the scale mode used for texture scaling.
+    public func setScaleMode(_ newValue: TextureScaleMode) throws {
+        try SDL_SetTextureScaleMode(internalPointer, newValue).sdlThrow(type: type(of: self))
+    }
     
     /**
      Get the additional alpha value used in render copy operations.
